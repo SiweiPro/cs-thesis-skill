@@ -6,7 +6,7 @@ A modular, multi-platform Agent Skill repository designed specifically for **Com
 
 Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-leverage structural bottlenecks in CS graduate theses: synthesizing disparate papers into a coherent storyline, defending titles against blind-review terminology traps, enforcing symmetric 3-level chapter outlines, and generating **natively editable** overview figures (`.pptx` and `.drawio`).
 
-## Current Skills (v0.1.0)
+## Current Skills (v0.2.0)
 
 | Skill | Path | Purpose |
 |---|---|---|
@@ -15,6 +15,7 @@ Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-lev
 | `thesis-title` | `skills/thesis-title/` | Concise Chinese/English title formulation (≤20–23 Chinese chars), single-core unification, big-field/small-field terminology hazard audit, and parallel chapter-binding verification |
 | `thesis-outline` | `skills/thesis-outline/` | Adaptive Master's (5–6 ch.) / PhD (6–7 ch.) pure 3-level TOC templates, symmetric mirroring checks, design rationale documentation, and LaTeX sync |
 | `thesis-overview-figure` | `skills/thesis-overview-figure/` | Editable-first academic master overview figure workflow with `scripts/generate_thesis_overview.py` outputting both native `.pptx` and `.drawio` vector files |
+| `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/` | Per-chapter `X.1` key-problem figure workflow: picture+phrase minimalism, faithful Chinese localization of source paper figures, dual editable outputs (main `.pptx` + `mid_results.pptx`), matte deep-navy box restyling, and `--only-slide` safe updates |
 
 ## Quick Start
 
@@ -38,9 +39,15 @@ python3 ~/.agents/repos/cs-thesis-skill/scripts/check_skill_integrity.py
 
 ![Master 3-work overview example](img/example-master-overview.png)
 
+## Generated Per-Chapter Key-Problem Figure Examples (v0.2.0)
+
+![Chapter key-problem 2x3 matrix example](img/example-chapter-problem-2x3.png)
+
+![Chapter key-problem 3-column flow example](img/example-chapter-problem-3col.png)
+
 ## Roadmap
 
-Built iteratively alongside active CS PhD thesis writing. Planned next modules include per-chapter problem figures, evidence-driven Introduction & Related Work writing, method/experiment chapter drafting, de-AI academic polishing, and blind-review Q&A simulation.
+Built iteratively alongside active CS PhD thesis writing. Planned next modules include evidence-driven Introduction & Related Work writing, method/experiment chapter drafting, de-AI academic polishing, and blind-review Q&A simulation.
 
 ## Acknowledgements
 

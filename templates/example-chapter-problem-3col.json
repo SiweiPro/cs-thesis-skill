@@ -1,0 +1,74 @@
+{
+  "slides": [
+    {
+      "layout": "three_col",
+      "title": "关键问题：受限反馈下的局部探索塌缩与样本权重偏斜",
+      "column_links": ["瓶颈暴露", "机制突破"],
+      "columns": [
+        {
+          "heading": "一、现有在线优化范式",
+          "upper": {
+            "subtitle": "纯在线局部采样",
+            "visual": {
+              "type": "exploration_expand",
+              "narrow_label": "局部塌缩",
+              "wide_label": "外部经验拓展空间"
+            }
+          },
+          "lower": {
+            "subtitle": "拆分数悬殊对比",
+            "visual": {
+              "type": "vertical_skew",
+              "left_label": "复杂任务 A",
+              "right_label": "简单任务 B",
+              "left_items": ["子轨迹 1", "子轨迹 2", "子轨迹 3"],
+              "right_items": ["子轨迹 1"],
+              "note": "数量悬殊"
+            }
+          },
+          "status": "探索受限 · 分布不均"
+        },
+        {
+          "heading": "二、核心瓶颈与失效机理",
+          "upper": {
+            "subtitle": "跨段上下文断裂",
+            "visual": {
+              "type": "context_break",
+              "left_label": "前序状态片段",
+              "right_label": "压缩后续片段",
+              "note": "上下文断裂"
+            }
+          },
+          "lower": {
+            "subtitle": "轨迹级权重失衡",
+            "visual": {
+              "type": "tilted_balance",
+              "left_label": "多段拆分轨迹",
+              "right_label": "单段完整轨迹",
+              "note": "样本级权重失衡"
+            }
+          },
+          "status": "梯度偏差 · 策略退化"
+        },
+        {
+          "heading": "三、本文协同优化方案",
+          "upper": {
+            "subtitle": "经验引导拓展探索",
+            "visual": {
+              "type": "tags",
+              "items": ["外部高价值经验步级检索", "在线/离线混合采样拓展空间"]
+            }
+          },
+          "lower": {
+            "subtitle": "无偏归一化稳健更新",
+            "visual": {
+              "type": "tags",
+              "items": ["前缀一致性无损归并", "任务粒度无偏损失归一化"]
+            }
+          },
+          "status": "广域探索 · 无偏收敛"
+        }
+      ]
+    }
+  ]
+}

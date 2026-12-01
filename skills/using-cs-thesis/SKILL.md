@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, or thesis-overview-figure.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, or thesis-chapter-problem-figure.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -26,6 +26,10 @@ Stage 3: 毕业论文框架确定 (thesis-outline)
         ▼
 Stage 4: 毕业论文总图生成 (thesis-overview-figure)
    门禁产物：结构化总图 JSON 配置 + 原生可编辑 .pptx / .drawio + 导出图视觉自检
+        │
+        ▼
+Stage 5: 各章“关键问题”配图生成 (thesis-chapter-problem-figure)
+   门禁产物：原论文图高精汉化 / 极简视觉隐喻 + 主图 .pptx + 可编辑 mid_results.pptx + 哑光配色核验
 ```
 
 ## 阶段识别与技能路由表
@@ -36,6 +40,7 @@ Stage 4: 毕业论文总图生成 (thesis-overview-figure)
 | “帮我定毕业论文题目”、“题目太长超过23字”、“导师说某某词太大/容易误解”、“中英文标题对齐”、“检查总标题和各章标题是否匹配” | `thesis-title` | 必须已明确核心主线与各章工作内核（若未明确，先回退 `thesis-brainstorming`） |
 | “帮我设计毕业论文目录/框架”、“按纯三级目录重构大纲”、“把框架同步到 LaTeX 工程”、“写框架设计与材料依据” | `thesis-outline` | 必须已锁定总标题与各章递进顺序（若总题未定，先走 `thesis-title`） |
 | “帮我画毕业论文研究总图/技术路线图”、“把旧模板总图重绘得更有质感”、“把图片总图改成可编辑的 PPTX/Draw.io”、“检查研究计划图与目录是否一致” | `thesis-overview-figure` | 必须读取最新的 `论文标题.md` 或 `毕业论文框架.md` 锁定逐字口径 |
+| “帮我画各研究内容的‘关键问题’配图”、“把原论文英文 intro 图汉化复用”、“生成 X.1 关键问题可编辑 PPTX 和中间图”、“把紫色/塑料感方框换成深藏青哑光风格” | `thesis-chapter-problem-figure` | 必须读取定稿目录 `X.1 关键问题` 与 `X.2 核心机制`，盘点已有原论文图源；逐页打样防覆盖 |
 
 ## 指令优先级
 

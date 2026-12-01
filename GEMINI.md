@@ -8,5 +8,6 @@
 - 论文标题确定与术语排雷：`skills/thesis-title/SKILL.md`
 - 毕业论文框架与目录设计：`skills/thesis-outline/SKILL.md`
 - 毕业论文研究总图生成：`skills/thesis-overview-figure/SKILL.md`
+- 研究内容“关键问题”配图生成：`skills/thesis-chapter-problem-figure/SKILL.md`
 
 遵循原则：一次只问一个聚焦问题；不编造未核实的数据或文献；研究总图优先通过 `scripts/generate_thesis_overview.py` 输出原生可编辑的 `.pptx` 和 `.drawio` 文件。

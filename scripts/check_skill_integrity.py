@@ -22,6 +22,7 @@ REQUIRED_FILES = [
     ".claude-plugin/plugin.json",
     ".cursor-plugin/plugin.json",
     "scripts/generate_thesis_overview.py",
+    "scripts/generate_chapter_problem_figure.py",
     "scripts/init_thesis_plan.sh",
     "plan-template/thesis-overview.md",
     "plan-template/progress.md",
@@ -34,6 +35,7 @@ EXPECTED_SKILLS = [
     "thesis-title",
     "thesis-outline",
     "thesis-overview-figure",
+    "thesis-chapter-problem-figure",
 ]
 
 PRIVACY_PATTERNS = [
@@ -69,8 +71,10 @@ def main() -> int:
         try:
             data = json.loads(json_path.read_text(encoding="utf-8"))
             if json_path.parent.name == "templates":
-                if not data.get("title") or not isinstance(data.get("works"), list):
-                    errors.append(f"Invalid overview template schema: {json_path.relative_to(REPO_ROOT)}")
+                has_overview = bool(data.get("title") and isinstance(data.get("works"), list))
+                has_chapter_slides = isinstance(data.get("slides"), list) and len(data["slides"]) > 0
+                if not (has_overview or has_chapter_slides):
+                    errors.append(f"Invalid template schema: {json_path.relative_to(REPO_ROOT)}")
         except Exception as exc:
             errors.append(f"Invalid JSON in {json_path.relative_to(REPO_ROOT)}: {exc}")
 

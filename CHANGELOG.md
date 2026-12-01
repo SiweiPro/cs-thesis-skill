@@ -2,6 +2,15 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.2.0] - 2026-12-01
+
+### Added
+- **Skill 5: `thesis-chapter-problem-figure`** — Per-chapter `X.1` key-problem figure design and generation workflow (`skills/thesis-chapter-problem-figure/`):
+  - 3 battle-tested layout patterns (`references/layout-patterns.md`): `2×3` Contradiction–Solution Matrix, 3-Column Paradigm Shift Flow, and Dual-Bottleneck Vector Canvas.
+  - Picture + minimal phrase visual metaphor toolkit, faithful source-paper Chinese localization checklist, and matte academic box palette guide (`references/visual-metaphors-and-palette.md`).
+  - Native editable generator `scripts/generate_chapter_problem_figure.py` supporting dual editable outputs (main `.pptx` + standalone sub-figure `mid_results.pptx`), `--only-slide N` safe incremental updates, and `--restyle-boxes-only` scoped structural-box restyling (`#143270` Deep Navy / `#263F66` Oxford Blue / `#1E4D5C` Deep Teal / `#3D3466` Deep Indigo) with macOS-safe bold `PingFang SC` rendering.
+  - Generic CS examples (`templates/example-chapter-problem-2x3.json`, `templates/example-chapter-problem-3col.json`) and rendered previews in `img/`.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

@@ -6,7 +6,7 @@
 
 把“把几篇零散小论文串成一篇高水平毕业论文”的痛苦过程，沉淀为**可追踪、可防盲审、口径一致、图表原生可编辑**的工程化协作流程。
 
-> 💡 本仓库处于持续迭代阶段（**v0.1.0**）：当前已完整落地计算机毕业论文最核心的**顶层架构四件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成），后续将随实际写作进度持续补充正文撰写、实验分析、去 AI 化润色与答辩模块。
+> 💡 本仓库处于持续迭代阶段（**v0.2.0**）：当前已完整落地计算机毕业论文最核心的**顶层架构与关键配图五件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成 → 各章“关键问题”配图生成），后续将随实际写作进度持续补充正文撰写、实验分析、去 AI 化润色与答辩模块。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## 当前核心能力（v0.1.0）
+## 当前核心能力（v0.2.0）
 
 ```text
 [Stage 1] 头脑风暴与主线重构        [Stage 2] 论文标题确定与排雷
@@ -34,15 +34,21 @@
 [Stage 4] 毕业论文总图生成          [Stage 3] 毕业论文框架确定
   thesis-overview-figure     ◀──         thesis-outline
  (原生可编辑 .pptx/.drawio)         (硕博纯三级目录 · 设计依据 · LaTeX同步)
+             │
+             ▼
+[Stage 5] 各章“关键问题”配图生成
+ thesis-chapter-problem-figure
+ (图+词组 · 原图汉化 · 双轨可编辑 · 哑光深调)
 ```
 
 | 序号 | 技能名称 | 目录 | 核心解决什么问题 |
 |---|---|---|---|
-| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行四阶段验收门禁 |
+| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行五阶段验收门禁 |
 | 1 | **头脑风暴** | `skills/thesis-brainstorming/` | 盘点 2～4 项子工作技术内核；构建“理想假设逐章释放”递进阶梯；完成每章方法的“向左/向右”第一性原理必要性论证；凝练关键科学问题 |
 | 2 | **论文标题确定** | `skills/thesis-title/` | 控制中文总题在 15～21 字（≤23 字）；单一核心词统摄全篇；大同行/小同行双盲术语排雷；总分平行咬合测试；6 维评分矩阵与地道英文定题 |
 | 3 | **毕业论文框架确定** | `skills/thesis-outline/` | 自适应计算机硕士（5–6 章）与博士（6–7 章）纯三级目录体例；强制全篇四重镜像对齐；紧凑对称方法章四节规范；同步产出《框架设计与材料依据.md》与 LaTeX 检查 |
 | 4 | **毕业论文总图生成** | `skills/thesis-overview-figure/` | 遵循“自上而下三层纵轴对齐 + 醒目递进红箭头 + 低饱和学术质感 + 去卡通化”规范；内置 Python 脚本一键生成**全原生可编辑 `.pptx` 与 `.drawio`** 源文件 |
+| 5 | **各章“关键问题”配图** | `skills/thesis-chapter-problem-figure/` | 面向各章 `X.1 关键问题`：极简“图+词组”、忠实汉化复用原论文图、双轨交付（主图 `.pptx` + 可编辑子图 `mid_results.pptx`）、哑光学术深调方框（`#143270`）与 `--only-slide` 防覆盖机制 |
 
 ---
 
@@ -123,12 +129,48 @@ python3 scripts/generate_thesis_overview.py \
 
 ---
 
+## 一键生成各章“关键问题”可编辑配图示例（v0.2.0 新增）
+
+`scripts/generate_chapter_problem_figure.py` 支持 **`2×3` 矛盾–解法矩阵** 与 **三栏对称演化流** 两种骨架，一键同时生成**主图 `.pptx` + 全可编辑子图 `mid_results.pptx`**，并支持 `--only-slide N` 单页增量更新与 `--restyle-boxes-only` 哑光深调局部换肤：
+
+```bash
+# 生成 2×3 矛盾-解法对称骨架 + 可编辑中间子图（深藏青 #143270 哑光方框）
+python3 scripts/generate_chapter_problem_figure.py \
+  --config templates/example-chapter-problem-2x3.json \
+  --pptx out/chapter_problem_2x3.pptx \
+  --mid-pptx out/mid_results_2x3.pptx \
+  --palette deep_navy
+
+# 生成三栏对称演化流骨架
+python3 scripts/generate_chapter_problem_figure.py \
+  --config templates/example-chapter-problem-3col.json \
+  --pptx out/chapter_problem_3col.pptx \
+  --mid-pptx out/mid_results_3col.pptx \
+  --palette deep_navy
+
+# 已有 PPT 仅将结构性白字方框精准换肤为哑光深藏青（不动虚线框与内嵌配图，自动备份）
+python3 scripts/generate_chapter_problem_figure.py \
+  --restyle-boxes-only figures/existing_intro.pptx \
+  --palette deep_navy
+```
+
+**`2×3` 矛盾–解法对称骨架示例**（`templates/example-chapter-problem-2x3.json`）：
+
+![研究内容关键问题 2x3 骨架示例](img/example-chapter-problem-2x3.png)
+
+**三栏对称演化流骨架示例**（`templates/example-chapter-problem-3col.json`）：
+
+![研究内容关键问题三栏骨架示例](img/example-chapter-problem-3col.png)
+
+---
+
 ## 推荐对话触发示例
 
 - **头脑风暴**：“我读博/读研期间做了三篇工作（A、B、C），请用 `thesis-brainstorming` 帮我盘点内核、设计递增难度的研究主线，并提炼关键科学问题。”
 - **确定标题**：“导师说我现在的题目帽子太大且超过 25 字了，请用 `thesis-title` 帮我做大小同行术语排雷，给出 4 个不超过 21 字的候选题目并做总分咬合测试。”
 - **确定框架**：“总标题已锁定，请用 `thesis-outline` 按计算机博士 7 章纯三级目录体例重构大纲，并同步产出《框架设计与材料依据.md》。”
 - **生成总图**：“请读取我最新的 `论文标题.md`，用 `thesis-overview-figure` 生成结构化配置并输出原生可编辑的 `.pptx` 和 `.drawio` 研究总图。”
+- **各章关键问题配图**：“请用 `thesis-chapter-problem-figure` 对照我第 3～6 章的 `X.1 关键问题` 与原论文图源，先打样第 1 页并同时保存可编辑 `mid_results.pptx`，采用深藏青哑光方框风格。”
 
 ---
 
@@ -146,12 +188,14 @@ cs-thesis-skill/
 │   ├── thesis-brainstorming/              # 1. 头脑风暴（含主线范式与盲审防御参考）
 │   ├── thesis-title/                      # 2. 论文标题确定（含排雷库与6维评分表）
 │   ├── thesis-outline/                    # 3. 毕业论文框架确定（含硕博模板与依据模板）
-│   └── thesis-overview-figure/            # 4. 毕业论文总图生成（含视觉规范与Schema）
+│   ├── thesis-overview-figure/            # 4. 毕业论文总图生成（含视觉规范与Schema）
+│   └── thesis-chapter-problem-figure/     # 5. 各章“关键问题”配图（骨架、隐喻库、原图汉化与哑光换肤）
 ├── plan-template/                         # 论文项目规划模板
-├── templates/                             # 博士4工作 / 硕士3工作总图 JSON 示例
+├── templates/                             # 博士/硕士总图 & 2×3/三栏关键问题配图 JSON 示例
 └── scripts/
     ├── init_thesis_plan.sh                # 初始化论文规划目录
     ├── generate_thesis_overview.py        # 原生可编辑 .pptx + .drawio 总图生成器
+    ├── generate_chapter_problem_figure.py # 各章“关键问题”主图 + mid_results 生成与哑光换肤工具
     └── check_skill_integrity.py           # 仓库完整性与隐私卫生自动检查
 ```
 
@@ -166,7 +210,7 @@ cs-thesis-skill/
 - [x] **v0.1.0** — `thesis-title`（论文标题确定与术语排雷）
 - [x] **v0.1.0** — `thesis-outline`（硕博纯三级框架与设计依据）
 - [x] **v0.1.0** — `thesis-overview-figure`（原生可编辑研究总图 `.pptx`/`.drawio`）
-- [ ] **v0.2.0** — `thesis-chapter-problem-figure`（各章“关键问题”配图与原论文图中文化复用）
+- [x] **v0.2.0** — `thesis-chapter-problem-figure`（各章“关键问题”配图、原论文图汉化复用与双轨可编辑生成）
 - [ ] **v0.3.0** — `thesis-intro-and-related`（绪论与相关工作证据链写作）
 - [ ] **v0.4.0** — `thesis-method-and-exp`（核心方法章形式化写作与实验分析模块）
 - [ ] **v0.5.0** — `thesis-abstract-and-polish`（中英文摘要凝练与计算机论文去 AI 化润色）
