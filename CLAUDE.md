@@ -6,12 +6,13 @@ This file guides AI coding agents working on or extending the `cs-thesis-skill` 
 
 `cs-thesis-skill` is a modular, multi-platform Agent Skill repository tailored for **Computer Science Master's and PhD theses (计算机相关专业硕士/博士毕业论文)** in Chinese universities.
 
-Current v0.2.0 scope covers five high-leverage architecture & diagramming stages:
+Current v0.3.0 scope covers six high-leverage architecture & diagramming stages:
 1. `skills/thesis-brainstorming/` — Storyline synthesis, progressive ladder design, first-principles method necessity, key scientific problems.
 2. `skills/thesis-title/` — Title formulation, character budget, single-core unification, terminology hazard check, sub-chapter binding.
 3. `skills/thesis-outline/` — Master's vs. PhD chapter architecture, strict 3-level TOC symmetry, design rationale documentation, LaTeX sync.
 4. `skills/thesis-overview-figure/` — Editable master overview figure generation (`.pptx` + `.drawio`), visual quality rules, render verification loop.
 5. `skills/thesis-chapter-problem-figure/` — Per-chapter `X.1` key-problem figure generation (main `.pptx` + editable `mid_results.pptx`), faithful source-paper figure localization, visual metaphors, and matte structural-box restyling.
+6. `skills/thesis-chapter-method-figure/` — Per-chapter `X.2` core method architecture figure workflow: three-track construction, serif academic typography (`Songti SC` + `Times New Roman`), pictorial-first contribution layout, 600 DPI STIX LaTeX rendering, ECMA-376 `<a:rPr>` ordering, atomic CRC-safe saving, and lossless multi-slide merge (`scripts/method_pptx_toolkit.py`).
 
 Entry router: `skills/using-cs-thesis/SKILL.md`.
 

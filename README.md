@@ -6,7 +6,7 @@
 
 把“把几篇零散小论文串成一篇高水平毕业论文”的痛苦过程，沉淀为**可追踪、可防盲审、口径一致、图表原生可编辑**的工程化协作流程。
 
-> 💡 本仓库处于持续迭代阶段（**v0.2.0**）：当前已完整落地计算机毕业论文最核心的**顶层架构与关键配图五件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成 → 各章“关键问题”配图生成），后续将随实际写作进度持续补充正文撰写、实验分析、去 AI 化润色与答辩模块。
+> 💡 本仓库处于持续迭代阶段（**v0.3.0**）：当前已完整落地计算机毕业论文最核心的**顶层架构与全套关键配图六件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成 → 各章“关键问题”配图生成 → 各章“方法框架”配图生成与 OOXML 质检），后续将随实际写作进度持续补充正文撰写、实验分析、去 AI 化润色与答辩模块。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## 当前核心能力（v0.2.0）
+## 当前核心能力（v0.3.0）
 
 ```text
 [Stage 1] 头脑风暴与主线重构        [Stage 2] 论文标题确定与排雷
@@ -36,19 +36,20 @@
  (原生可编辑 .pptx/.drawio)         (硕博纯三级目录 · 设计依据 · LaTeX同步)
              │
              ▼
-[Stage 5] 各章“关键问题”配图生成
- thesis-chapter-problem-figure
- (图+词组 · 原图汉化 · 双轨可编辑 · 哑光深调)
+[Stage 5] 各章“关键问题”配图        [Stage 6] 各章“方法框架”配图
+ thesis-chapter-problem-figure ──▶  thesis-chapter-method-figure
+ (图+词组 · 原图汉化 · 哑光深调)     (三轨构建 · 衬线质感 · STIX公式 · 原子防损)
 ```
 
 | 序号 | 技能名称 | 目录 | 核心解决什么问题 |
 |---|---|---|---|
-| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行五阶段验收门禁 |
+| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行六阶段验收门禁 |
 | 1 | **头脑风暴** | `skills/thesis-brainstorming/` | 盘点 2～4 项子工作技术内核；构建“理想假设逐章释放”递进阶梯；完成每章方法的“向左/向右”第一性原理必要性论证；凝练关键科学问题 |
 | 2 | **论文标题确定** | `skills/thesis-title/` | 控制中文总题在 15～21 字（≤23 字）；单一核心词统摄全篇；大同行/小同行双盲术语排雷；总分平行咬合测试；6 维评分矩阵与地道英文定题 |
 | 3 | **毕业论文框架确定** | `skills/thesis-outline/` | 自适应计算机硕士（5–6 章）与博士（6–7 章）纯三级目录体例；强制全篇四重镜像对齐；紧凑对称方法章四节规范；同步产出《框架设计与材料依据.md》与 LaTeX 检查 |
 | 4 | **毕业论文总图生成** | `skills/thesis-overview-figure/` | 遵循“自上而下三层纵轴对齐 + 醒目递进红箭头 + 低饱和学术质感 + 去卡通化”规范；内置 Python 脚本一键生成**全原生可编辑 `.pptx` 与 `.drawio`** 源文件 |
 | 5 | **各章“关键问题”配图** | `skills/thesis-chapter-problem-figure/` | 面向各章 `X.1 关键问题`：极简“图+词组”、忠实汉化复用原论文图、双轨交付（主图 `.pptx` + 可编辑子图 `mid_results.pptx`）、哑光学术深调方框（`#143270`）与 `--only-slide` 防覆盖机制 |
+| 6 | **各章“方法框架”配图** | `skills/thesis-chapter-method-figure/` | 面向各章 `X.2 核心方法总图`：三轨差异化构建（原图精译 / 风格继承 / 跨范式重构）、中英衬线质感统一（`Songti SC` + `Times New Roman`）、图文并茂贡献放大、600 DPI STIX 公式嵌图、ECMA-376 `<a:rPr>` 排序修复、原子保存 CRC 校验与无损合并工具箱 |
 
 ---
 
@@ -164,6 +165,36 @@ python3 scripts/generate_chapter_problem_figure.py \
 
 ---
 
+## 各章“方法框架”配图工具箱与示例（v0.3.0 新增）
+
+`scripts/method_pptx_toolkit.py` 针对计算机学位论文多页 `X.2` 方法架构 `.pptx` 提供全链路工程护航——覆盖 **ZIP CRC-32 与图片完整性审计**、**ECMA-376 `<a:rPr>` 严格排序宋体修复（防 PowerPoint 吞字）**、**600 DPI 透明底 STIX 公式渲染**、**单页提取与无损原子合并修复** 以及 **可编辑宽屏方法架构图示例生成**：
+
+```bash
+# 1. 对多页方法图 PPTX 执行深度体检（CRC-32 / 全图片 PIL 解码 / rId / rPr 排序 / 字体 / 锁文件）
+python3 scripts/method_pptx_toolkit.py audit --pptx figures/method_figures.pptx
+
+# 2. 一键原子修复指定页面的中英衬线字体（Songti SC + Times New Roman）与 <a:rPr> 顺序
+python3 scripts/method_pptx_toolkit.py fix-fonts \
+  --pptx figures/method_figures.pptx --slides 1,3 \
+  --cn-font "Songti SC" --latin-font "Times New Roman"
+
+# 3. 渲染 600 DPI 透明底紧裁 STIX 公式 PNG（与 Times New Roman 完美契合）
+python3 scripts/method_pptx_toolkit.py render-latex \
+  --expr '\mathcal{L}(\theta)=\frac{1}{L}\sum_{r,k}\tilde{w}_{r,k}\,D_{\mathrm{KL}}(\pi_\theta\|\pi_T)' \
+  --out assets/eq_loss.png --dpi 600 --fontset stix
+
+# 4. 生成 20×8 in 原生可编辑多模块方法架构图示例
+python3 scripts/method_pptx_toolkit.py demo \
+  --config templates/example-chapter-method.json \
+  --out out/example-chapter-method.pptx
+```
+
+**多模块图文并茂方法框架图示例**（`templates/example-chapter-method.json`，100% 原生可编辑 `.pptx`）：
+
+![研究内容方法框架图示例](img/example-chapter-method.png)
+
+---
+
 ## 推荐对话触发示例
 
 - **头脑风暴**：“我读博/读研期间做了三篇工作（A、B、C），请用 `thesis-brainstorming` 帮我盘点内核、设计递增难度的研究主线，并提炼关键科学问题。”
@@ -171,6 +202,7 @@ python3 scripts/generate_chapter_problem_figure.py \
 - **确定框架**：“总标题已锁定，请用 `thesis-outline` 按计算机博士 7 章纯三级目录体例重构大纲，并同步产出《框架设计与材料依据.md》。”
 - **生成总图**：“请读取我最新的 `论文标题.md`，用 `thesis-overview-figure` 生成结构化配置并输出原生可编辑的 `.pptx` 和 `.drawio` 研究总图。”
 - **各章关键问题配图**：“请用 `thesis-chapter-problem-figure` 对照我第 3～6 章的 `X.1 关键问题` 与原论文图源，先打样第 1 页并同时保存可编辑 `mid_results.pptx`，采用深藏青哑光方框风格。”
+- **各章方法框架配图**：“请用 `thesis-chapter-method-figure` 按三轨策略帮我构建第 3～6 章中文 `method` 框架图（统一 `Songti SC + Times New Roman` 衬线质感、图文并茂放大核心贡献、600 DPI STIX 公式嵌图，并跑完 CRC 与 `rPr` 全量审计）。”
 
 ---
 
@@ -189,13 +221,15 @@ cs-thesis-skill/
 │   ├── thesis-title/                      # 2. 论文标题确定（含排雷库与6维评分表）
 │   ├── thesis-outline/                    # 3. 毕业论文框架确定（含硕博模板与依据模板）
 │   ├── thesis-overview-figure/            # 4. 毕业论文总图生成（含视觉规范与Schema）
-│   └── thesis-chapter-problem-figure/     # 5. 各章“关键问题”配图（骨架、隐喻库、原图汉化与哑光换肤）
+│   ├── thesis-chapter-problem-figure/     # 5. 各章“关键问题”配图（骨架、隐喻库、原图汉化与哑光换肤）
+│   └── thesis-chapter-method-figure/      # 6. 各章“方法框架”配图（三轨构建、衬线质感、OOXML排雷与原子质检）
 ├── plan-template/                         # 论文项目规划模板
-├── templates/                             # 博士/硕士总图 & 2×3/三栏关键问题配图 JSON 示例
+├── templates/                             # 硕博总图、关键问题配图与方法框架配图 JSON 示例
 └── scripts/
     ├── init_thesis_plan.sh                # 初始化论文规划目录
     ├── generate_thesis_overview.py        # 原生可编辑 .pptx + .drawio 总图生成器
     ├── generate_chapter_problem_figure.py # 各章“关键问题”主图 + mid_results 生成与哑光换肤工具
+    ├── method_pptx_toolkit.py             # 各章“方法框架”PPTX 审计、字体修复、STIX公式渲染与无损合并工具箱
     └── check_skill_integrity.py           # 仓库完整性与隐私卫生自动检查
 ```
 
@@ -211,10 +245,11 @@ cs-thesis-skill/
 - [x] **v0.1.0** — `thesis-outline`（硕博纯三级框架与设计依据）
 - [x] **v0.1.0** — `thesis-overview-figure`（原生可编辑研究总图 `.pptx`/`.drawio`）
 - [x] **v0.2.0** — `thesis-chapter-problem-figure`（各章“关键问题”配图、原论文图汉化复用与双轨可编辑生成）
-- [ ] **v0.3.0** — `thesis-intro-and-related`（绪论与相关工作证据链写作）
-- [ ] **v0.4.0** — `thesis-method-and-exp`（核心方法章形式化写作与实验分析模块）
-- [ ] **v0.5.0** — `thesis-abstract-and-polish`（中英文摘要凝练与计算机论文去 AI 化润色）
-- [ ] **v0.6.0** — `thesis-blind-review-sim`（大同行/小同行模拟盲审与答辩 PPT 生成）
+- [x] **v0.3.0** — `thesis-chapter-method-figure`（各章“方法框架”配图：三轨构建法、衬线排版质感、图文并茂贡献放大、STIX 公式嵌图与 OOXML 原子防损坏工具箱）
+- [ ] **v0.4.0** — `thesis-intro-and-related`（绪论与相关工作证据链写作）
+- [ ] **v0.5.0** — `thesis-method-and-exp`（核心方法章形式化写作与实验分析模块）
+- [ ] **v0.6.0** — `thesis-abstract-and-polish`（中英文摘要凝练与计算机论文去 AI 化润色）
+- [ ] **v0.7.0** — `thesis-blind-review-sim`（大同行/小同行模拟盲审与答辩 PPT 生成）
 
 ## 维护与校验
 

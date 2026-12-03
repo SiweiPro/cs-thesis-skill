@@ -6,7 +6,7 @@ A modular, multi-platform Agent Skill repository designed specifically for **Com
 
 Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-leverage structural bottlenecks in CS graduate theses: synthesizing disparate papers into a coherent storyline, defending titles against blind-review terminology traps, enforcing symmetric 3-level chapter outlines, and generating **natively editable** overview figures (`.pptx` and `.drawio`).
 
-## Current Skills (v0.2.0)
+## Current Skills (v0.3.0)
 
 | Skill | Path | Purpose |
 |---|---|---|
@@ -16,6 +16,7 @@ Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-lev
 | `thesis-outline` | `skills/thesis-outline/` | Adaptive Master's (5–6 ch.) / PhD (6–7 ch.) pure 3-level TOC templates, symmetric mirroring checks, design rationale documentation, and LaTeX sync |
 | `thesis-overview-figure` | `skills/thesis-overview-figure/` | Editable-first academic master overview figure workflow with `scripts/generate_thesis_overview.py` outputting both native `.pptx` and `.drawio` vector files |
 | `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/` | Per-chapter `X.1` key-problem figure workflow: picture+phrase minimalism, faithful Chinese localization of source paper figures, dual editable outputs (main `.pptx` + `mid_results.pptx`), matte deep-navy box restyling, and `--only-slide` safe updates |
+| `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/` | Per-chapter `X.2` core method architecture diagram workflow: three-track construction, unified serif academic typography (`Songti SC` + `Times New Roman`), pictorial-first contribution layout, 600 DPI STIX LaTeX rendering, strict ECMA-376 `<a:rPr>` ordering, atomic CRC-safe saving, and lossless multi-slide merge (`scripts/method_pptx_toolkit.py`) |
 
 ## Quick Start
 
@@ -44,6 +45,10 @@ python3 ~/.agents/repos/cs-thesis-skill/scripts/check_skill_integrity.py
 ![Chapter key-problem 2x3 matrix example](img/example-chapter-problem-2x3.png)
 
 ![Chapter key-problem 3-column flow example](img/example-chapter-problem-3col.png)
+
+## Generated Per-Chapter Method Architecture Figure Example (v0.3.0)
+
+![Chapter method architecture example](img/example-chapter-method.png)
 
 ## Roadmap
 

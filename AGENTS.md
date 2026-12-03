@@ -12,6 +12,7 @@
 | `thesis-outline` | `skills/thesis-outline/SKILL.md` | 毕业论文框架确定：硕博差异化结构、纯三级目录、设计依据文档 |
 | `thesis-overview-figure` | `skills/thesis-overview-figure/SKILL.md` | 毕业论文总图生成：三层纵轴对齐、强递进视觉、原生可编辑 `.pptx`/`.drawio` |
 | `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/SKILL.md` | 各章“关键问题”配图：图+词组极简表达、原论文图汉化复用、双轨可编辑 `.pptx` + `mid_results.pptx` 与哑光精准换肤 |
+| `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架”配图：三轨分型构建、中英衬线质感统一、图文并茂贡献放大、STIX 高清公式、ECMA-376 `rPr` 修复与原子保存防损坏质检 |
 
 ## 执行规则
 

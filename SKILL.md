@@ -16,7 +16,7 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 3. **口径全仓唯一**：论文总题目、研究内容小节标题、框架依据文档、研究总图文字四处严格锁定、零偏差同步。
 4. **图表原生可编辑**：毕业论文总图与机理图优先生成原生可编辑的 `.pptx` / `.drawio` 矢量源文件，拒绝无法修改文字的纯位图和卡通化风格。
 
-## 当前已实现技能（v0.2.0）
+## 当前已实现技能（v0.3.0）
 
 | 序号 | 技能名称 | 路径 | 适用阶段与核心产出 |
 |------|----------|------|--------------------|
@@ -26,11 +26,12 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 | 3 | `thesis-outline` | `skills/thesis-outline/SKILL.md` | 硕博差异化章节结构、纯三级目录体例、全篇镜像对称、方法章紧凑四节规范、《框架设计与材料依据.md》与 LaTeX 同步 |
 | 4 | `thesis-overview-figure` | `skills/thesis-overview-figure/SKILL.md` | 论文研究总图设计规范与自动化脚本（生成原生可编辑 `.pptx` + `.drawio` + 渲染自检闭环） |
 | 5 | `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/SKILL.md` | 各章“关键问题（X.1）”配图：图+词组极简表达、原论文图忠实汉化、双轨可编辑 `.pptx` + `mid_results.pptx`、哑光深调方框与局部精准换肤 |
+| 6 | `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架（X.2）”配图：三轨构建法、衬线学术排版统一、图文并茂贡献放大、600 DPI STIX 公式嵌图、ECMA-376 `rPr` 排序修复与原子防损坏质检 |
 
 ## 推荐协作顺序
 
 ```text
-[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure
+[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure
 ```
 
 每完成一个阶段，都应回写到论文项目的 `plan/` 目录（或根目录核心文档）并由用户确认后再进入下一阶段。

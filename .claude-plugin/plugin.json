@@ -1,8 +1,8 @@
 {
   "name": "cs-thesis-skill",
   "displayName": "计算机硕博毕业论文写作助手 (CS Thesis Skill)",
-  "description": "面向计算机相关专业硕士/博士学位论文的模块化 Agent Skill 体系：覆盖头脑风暴与主线重构、论文标题凝练与排雷、纯三级目录框架设计、可编辑研究总图生成（PPTX/Draw.io）及各章关键问题配图生成",
-  "version": "0.2.0",
+  "description": "面向计算机相关专业硕士/博士学位论文的模块化 Agent Skill 体系：覆盖头脑风暴与主线重构、论文标题凝练与排雷、纯三级目录框架设计、可编辑研究总图生成（PPTX/Draw.io）、各章关键问题配图及各章方法框架配图生成与 OOXML 质检",
+  "version": "0.3.0",
   "author": {
     "name": "SiweiPro"
   },

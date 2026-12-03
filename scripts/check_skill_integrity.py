@@ -23,6 +23,7 @@ REQUIRED_FILES = [
     ".cursor-plugin/plugin.json",
     "scripts/generate_thesis_overview.py",
     "scripts/generate_chapter_problem_figure.py",
+    "scripts/method_pptx_toolkit.py",
     "scripts/init_thesis_plan.sh",
     "plan-template/thesis-overview.md",
     "plan-template/progress.md",
@@ -36,6 +37,7 @@ EXPECTED_SKILLS = [
     "thesis-outline",
     "thesis-overview-figure",
     "thesis-chapter-problem-figure",
+    "thesis-chapter-method-figure",
 ]
 
 PRIVACY_PATTERNS = [
@@ -73,7 +75,8 @@ def main() -> int:
             if json_path.parent.name == "templates":
                 has_overview = bool(data.get("title") and isinstance(data.get("works"), list))
                 has_chapter_slides = isinstance(data.get("slides"), list) and len(data["slides"]) > 0
-                if not (has_overview or has_chapter_slides):
+                has_method_demo = bool(data.get("left_panel") and data.get("right_panel"))
+                if not (has_overview or has_chapter_slides or has_method_demo):
                     errors.append(f"Invalid template schema: {json_path.relative_to(REPO_ROOT)}")
         except Exception as exc:
             errors.append(f"Invalid JSON in {json_path.relative_to(REPO_ROOT)}: {exc}")

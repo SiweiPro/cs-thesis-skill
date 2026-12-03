@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.3.0] - 2026-12-04
+
+### Added
+- **Skill 6: `thesis-chapter-method-figure`** — Per-chapter `X.2` core method architecture diagram creation, localization, harmonization, and OOXML quality-assurance workflow (`skills/thesis-chapter-method-figure/`):
+  - Three-track construction strategy (`references/three-track-design-and-style.md`): Track A (faithful localization + TOC module-name alignment of source paper `.pptx` figures), Track B (pixel-level style inheritance + contribution-proportional layout amplification), and Track C (SOTA paradigm survey / user-sketch pictorial redesign + cross-figure icon consistency).
+  - Academic serif typography discipline (`Songti SC` / `SimSun` + `Times New Roman`, strict 3-tier sizing) to prevent post-translation "generic slide" quality loss, plus a pictorial-first visual vocabulary eliminating prose walls.
+  - Deep PPTX/OOXML engineering & rescue playbook (`references/ooxml-pitfalls-and-qa.md`): strict ECMA-376 `<a:rPr>` child order (`latin → ea → cs` preventing PowerPoint from silently stripping Chinese serif fonts), `<mc:AlternateContent>` English fallback unwrapping, 600 DPI `stix` LaTeX formula rendering, 7-point custom polygon arrows, atomic temp-file saving + ZIP CRC-32 / PIL verification against concurrent PowerPoint lock corruption, and SHA-256 slide locking.
+  - Reusable CLI & Python toolkit `scripts/method_pptx_toolkit.py` (`audit`, `fix-fonts`, `render-latex`, `extract-slide`, `merge`, `demo`), generic CS template `templates/example-chapter-method.json`, and rendered preview `img/example-chapter-method.png`.
+- Updated `using-cs-thesis` entry router, `check_skill_integrity.py`, plugin manifests (`0.3.0`), and cross-platform docs to register Stage 6.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added
