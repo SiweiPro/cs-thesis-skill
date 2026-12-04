@@ -2,6 +2,15 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.4.0] - 2026-12-04
+
+### Added
+- **Skill 7: `thesis-related-work`** — Chapter 2 Related Work drafting, Chapter 1 paired task–method table design, and 100% live multi-API citation verification workflow (`skills/thesis-related-work/`):
+  - First-principles task–method decoupling & Twin-Table Isomorphism (`references/twin-table-and-style.md`): separates task complexity progression from method selection; provides pure-keyword, zero-prose LaTeX templates for paired Chapter 1 tables (`Table 1-1: Task Characteristics` + `Table 1-2: Foundational Method Characteristics`) sharing identical `✓/✗` discriminant columns with generous spacing (`\arraystretch{1.18}`, `\tabcolsep=7pt`, `\addlinespace[4pt]`), full Chinese names without chapter numbers or English acronym clutter, and abstract-style Chapter 2 transitions.
+  - Formal impersonal doctoral prose discipline: eliminates first-person pronouns (`我们`/`笔者`), colloquialisms, prompt-leak phrasing, and AI clichés, while enforcing gentle, varied 1–2 sentence limitations at the end of every subsection bridging naturally to thesis method chapters.
+  - Reusable live citation verifier `scripts/verify_bib_references.py` & GB/T 7714 checklist (`references/citation-verification-and-latex.md`): audits all `.bib` entries against DBLP, arXiv, and OpenAlex APIs for real existence, formal conference/journal venue upgrades from stale preprints, `@inproceedings` vs. `@article` typing, full author completeness, citation-key year consistency, `.tex` cross-checks, and compile-after-every-edit PDF visual QA + Overleaf sync.
+- Updated `using-cs-thesis` entry router, `check_skill_integrity.py`, plugin manifests (`0.4.0`), and cross-platform docs to register Stage 7.
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

@@ -24,6 +24,7 @@ REQUIRED_FILES = [
     "scripts/generate_thesis_overview.py",
     "scripts/generate_chapter_problem_figure.py",
     "scripts/method_pptx_toolkit.py",
+    "scripts/verify_bib_references.py",
     "scripts/init_thesis_plan.sh",
     "plan-template/thesis-overview.md",
     "plan-template/progress.md",
@@ -38,6 +39,7 @@ EXPECTED_SKILLS = [
     "thesis-overview-figure",
     "thesis-chapter-problem-figure",
     "thesis-chapter-method-figure",
+    "thesis-related-work",
 ]
 
 PRIVACY_PATTERNS = [

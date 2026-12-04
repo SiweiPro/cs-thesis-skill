@@ -6,7 +6,7 @@
 
 把“把几篇零散小论文串成一篇高水平毕业论文”的痛苦过程，沉淀为**可追踪、可防盲审、口径一致、图表原生可编辑**的工程化协作流程。
 
-> 💡 本仓库处于持续迭代阶段（**v0.3.0**）：当前已完整落地计算机毕业论文最核心的**顶层架构与全套关键配图六件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成 → 各章“关键问题”配图生成 → 各章“方法框架”配图生成与 OOXML 质检），后续将随实际写作进度持续补充正文撰写、实验分析、去 AI 化润色与答辩模块。
+> 💡 本仓库处于持续迭代阶段（**v0.4.0**）：当前已完整落地计算机毕业论文**顶层架构、全套关键配图与第 2 章《相关工作》撰写七件套**（头脑风暴 → 论文标题确定 → 毕业论文框架确定 → 毕业论文总图生成 → 各章“关键问题”配图 → 各章“方法框架”配图 → 第 2 章相关工作、双表设计与全量真实文献核验），后续将随实际写作进度持续补充绪论全文、核心方法与实验章及答辩模块。
 
 ---
 
@@ -23,7 +23,7 @@
 
 ---
 
-## 当前核心能力（v0.3.0）
+## 当前核心能力（v0.4.0）
 
 ```text
 [Stage 1] 头脑风暴与主线重构        [Stage 2] 论文标题确定与排雷
@@ -39,17 +39,23 @@
 [Stage 5] 各章“关键问题”配图        [Stage 6] 各章“方法框架”配图
  thesis-chapter-problem-figure ──▶  thesis-chapter-method-figure
  (图+词组 · 原图汉化 · 哑光深调)     (三轨构建 · 衬线质感 · STIX公式 · 原子防损)
+                                               │
+                                               ▼
+                                    [Stage 7] 第2章《相关工作》与双表核验
+                                          thesis-related-work
+                                    (同构 ✓/✗ 双表 · 正式语体 · 100% 真实文献)
 ```
 
 | 序号 | 技能名称 | 目录 | 核心解决什么问题 |
 |---|---|---|---|
-| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行六阶段验收门禁 |
+| 0 | **入口路由与门禁** | `skills/using-cs-thesis/` | 自动识别论文所处阶段，防止跳步写作，强制执行七阶段验收门禁 |
 | 1 | **头脑风暴** | `skills/thesis-brainstorming/` | 盘点 2～4 项子工作技术内核；构建“理想假设逐章释放”递进阶梯；完成每章方法的“向左/向右”第一性原理必要性论证；凝练关键科学问题 |
 | 2 | **论文标题确定** | `skills/thesis-title/` | 控制中文总题在 15～21 字（≤23 字）；单一核心词统摄全篇；大同行/小同行双盲术语排雷；总分平行咬合测试；6 维评分矩阵与地道英文定题 |
 | 3 | **毕业论文框架确定** | `skills/thesis-outline/` | 自适应计算机硕士（5–6 章）与博士（6–7 章）纯三级目录体例；强制全篇四重镜像对齐；紧凑对称方法章四节规范；同步产出《框架设计与材料依据.md》与 LaTeX 检查 |
 | 4 | **毕业论文总图生成** | `skills/thesis-overview-figure/` | 遵循“自上而下三层纵轴对齐 + 醒目递进红箭头 + 低饱和学术质感 + 去卡通化”规范；内置 Python 脚本一键生成**全原生可编辑 `.pptx` 与 `.drawio`** 源文件 |
 | 5 | **各章“关键问题”配图** | `skills/thesis-chapter-problem-figure/` | 面向各章 `X.1 关键问题`：极简“图+词组”、忠实汉化复用原论文图、双轨交付（主图 `.pptx` + 可编辑子图 `mid_results.pptx`）、哑光学术深调方框（`#143270`）与 `--only-slide` 防覆盖机制 |
 | 6 | **各章“方法框架”配图** | `skills/thesis-chapter-method-figure/` | 面向各章 `X.2 核心方法总图`：三轨差异化构建（原图精译 / 风格继承 / 跨范式重构）、中英衬线质感统一（`Songti SC` + `Times New Roman`）、图文并茂贡献放大、600 DPI STIX 公式嵌图、ECMA-376 `<a:rPr>` 排序修复、原子保存 CRC 校验与无损合并工具箱 |
+| 7 | **第 2 章《相关工作》与文献核验** | `skills/thesis-related-work/` | 解耦“任务演进”与“方法选型”，构建第 1 章纯关键词同构 `✓/✗` 双表；以正式客观博士语体撰写第 2 章（每小节 1～2 句克制局限对应本文）；内置多源 API 脚本 `verify_bib_references.py` 100% 实查文献真实性、正式顶会升级与完整作者，配合每改必编译 PDF 视觉质检 |
 
 ---
 
@@ -203,6 +209,7 @@ python3 scripts/method_pptx_toolkit.py demo \
 - **生成总图**：“请读取我最新的 `论文标题.md`，用 `thesis-overview-figure` 生成结构化配置并输出原生可编辑的 `.pptx` 和 `.drawio` 研究总图。”
 - **各章关键问题配图**：“请用 `thesis-chapter-problem-figure` 对照我第 3～6 章的 `X.1 关键问题` 与原论文图源，先打样第 1 页并同时保存可编辑 `mid_results.pptx`，采用深藏青哑光方框风格。”
 - **各章方法框架配图**：“请用 `thesis-chapter-method-figure` 按三轨策略帮我构建第 3～6 章中文 `method` 框架图（统一 `Songti SC + Times New Roman` 衬线质感、图文并茂放大核心贡献、600 DPI STIX 公式嵌图，并跑完 CRC 与 `rPr` 全量审计）。”
+- **第 2 章《相关工作》与文献核验**：“请用 `thesis-related-work` 帮我在第 1 章构建纯关键词同构 `✓/✗` 任务—方法双表，以正式博士论文语体撰写第 2 章《相关工作》（每小节 1～2 句客观指出局限并衔接本文），用 `verify_bib_references.py` 实查全部文献的真实性、完整作者与正式发表会议，编译最新 PDF 并同步至 Overleaf。”
 
 ---
 
@@ -222,7 +229,8 @@ cs-thesis-skill/
 │   ├── thesis-outline/                    # 3. 毕业论文框架确定（含硕博模板与依据模板）
 │   ├── thesis-overview-figure/            # 4. 毕业论文总图生成（含视觉规范与Schema）
 │   ├── thesis-chapter-problem-figure/     # 5. 各章“关键问题”配图（骨架、隐喻库、原图汉化与哑光换肤）
-│   └── thesis-chapter-method-figure/      # 6. 各章“方法框架”配图（三轨构建、衬线质感、OOXML排雷与原子质检）
+│   ├── thesis-chapter-method-figure/      # 6. 各章“方法框架”配图（三轨构建、衬线质感、OOXML排雷与原子质检）
+│   └── thesis-related-work/               # 7. 第2章《相关工作》撰写、同构双表设计与真实文献全量核验
 ├── plan-template/                         # 论文项目规划模板
 ├── templates/                             # 硕博总图、关键问题配图与方法框架配图 JSON 示例
 └── scripts/
@@ -230,6 +238,7 @@ cs-thesis-skill/
     ├── generate_thesis_overview.py        # 原生可编辑 .pptx + .drawio 总图生成器
     ├── generate_chapter_problem_figure.py # 各章“关键问题”主图 + mid_results 生成与哑光换肤工具
     ├── method_pptx_toolkit.py             # 各章“方法框架”PPTX 审计、字体修复、STIX公式渲染与无损合并工具箱
+    ├── verify_bib_references.py           # 多源 API（DBLP/arXiv/OpenAlex）全量真实参考文献核验脚本
     └── check_skill_integrity.py           # 仓库完整性与隐私卫生自动检查
 ```
 
@@ -246,10 +255,11 @@ cs-thesis-skill/
 - [x] **v0.1.0** — `thesis-overview-figure`（原生可编辑研究总图 `.pptx`/`.drawio`）
 - [x] **v0.2.0** — `thesis-chapter-problem-figure`（各章“关键问题”配图、原论文图汉化复用与双轨可编辑生成）
 - [x] **v0.3.0** — `thesis-chapter-method-figure`（各章“方法框架”配图：三轨构建法、衬线排版质感、图文并茂贡献放大、STIX 公式嵌图与 OOXML 原子防损坏工具箱）
-- [ ] **v0.4.0** — `thesis-intro-and-related`（绪论与相关工作证据链写作）
-- [ ] **v0.5.0** — `thesis-method-and-exp`（核心方法章形式化写作与实验分析模块）
-- [ ] **v0.6.0** — `thesis-abstract-and-polish`（中英文摘要凝练与计算机论文去 AI 化润色）
-- [ ] **v0.7.0** — `thesis-blind-review-sim`（大同行/小同行模拟盲审与答辩 PPT 生成）
+- [x] **v0.4.0** — `thesis-related-work`（第 2 章《相关工作》、第 1 章同构 `✓/✗` 任务—方法双表设计、正式博士语体与多 API 真实文献全量核验工具）
+- [ ] **v0.5.0** — `thesis-intro-writing`（第 1 章绪论研究背景、挑战与贡献凝练）
+- [ ] **v0.6.0** — `thesis-method-and-exp`（核心方法章形式化写作与实验分析模块）
+- [ ] **v0.7.0** — `thesis-abstract-and-polish`（中英文摘要凝练与计算机论文去 AI 化润色）
+- [ ] **v0.8.0** — `thesis-blind-review-sim`（大同行/小同行模拟盲审与答辩 PPT 生成）
 
 ## 维护与校验
 

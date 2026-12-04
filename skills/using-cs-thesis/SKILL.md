@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, or thesis-chapter-method-figure.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, or thesis-related-work.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -34,6 +34,10 @@ Stage 5: 各章“关键问题”配图生成 (thesis-chapter-problem-figure)
         ▼
 Stage 6: 各章“方法框架”配图生成 (thesis-chapter-method-figure)
    门禁产物：三轨分型多页 method .pptx + 衬线学术排版统一 + 图解化贡献放大 + STIX 高清公式 + 原子保存与 CRC/rPr 全量体检
+        │
+        ▼
+Stage 7: 第2章《相关工作》撰写与双表/文献核验 (thesis-related-work)
+   门禁产物：第1章纯关键词同构 ✓/✗ 双表 + 第2章正式客观博士语体正文 + 100% 真实多源核验 main.bib + 编译渲染质检闭环
 ```
 
 ## 阶段识别与技能路由表
@@ -46,6 +50,7 @@ Stage 6: 各章“方法框架”配图生成 (thesis-chapter-method-figure)
 | “帮我画毕业论文研究总图/技术路线图”、“把旧模板总图重绘得更有质感”、“把图片总图改成可编辑的 PPTX/Draw.io”、“检查研究计划图与目录是否一致” | `thesis-overview-figure` | 必须读取最新的 `论文标题.md` 或 `毕业论文框架.md` 锁定逐字口径 |
 | “帮我画各研究内容的‘关键问题’配图”、“把原论文英文 intro 图汉化复用”、“生成 X.1 关键问题可编辑 PPTX 和中间图”、“把紫色/塑料感方框换成深藏青哑光风格” | `thesis-chapter-problem-figure` | 必须读取定稿目录 `X.1 关键问题` 与 `X.2 核心机制`，盘点已有原论文图源；逐页打样防覆盖 |
 | “帮我画各章中文 method 方法架构图”、“把英文顶会方法图翻译成中文但质感变差了”、“统一全册方法图字体/线宽/箭头风格”、“把文字太多的方法图改成图文并茂 + LaTeX 公式”、“打开 PPTX 部分图片/公式显示不出来” | `thesis-chapter-method-figure` | 必须先分三轨（原图精译/风格继承/跨范式重构）并核对 `X.2.x` 模块名；强制衬线体、ECMA-376 `rPr` 顺序、原子写入与 CRC 体检 |
+| “帮我写第2章相关工作”、“设计第1章任务与方法对比双表（对勾叉叉）”、“把相关工作改成正式博士论文语体（去我们/去口语）”、“核验 main.bib 文献是否真实存在以及作者/年份/会议是否准确”、“编译 PDF 并同步到 Overleaf” | `thesis-related-work` | 严禁将“任务演进”等同于“方法演进”；必须以任务特点驱动方法匹配，100% 实查 DBLP/arXiv/OpenAlex 真实文献，每改必编译并视觉核验 |
 
 ## 指令优先级
 
