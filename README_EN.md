@@ -6,7 +6,7 @@ A modular, multi-platform Agent Skill repository designed specifically for **Com
 
 Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-leverage structural bottlenecks in CS graduate theses: synthesizing disparate papers into a coherent storyline, defending titles against blind-review terminology traps, enforcing symmetric 3-level chapter outlines, and generating **natively editable** overview figures (`.pptx` and `.drawio`).
 
-## Current Skills (v0.4.0)
+## Current Skills (v0.4.1)
 
 | Skill | Path | Purpose |
 |---|---|---|

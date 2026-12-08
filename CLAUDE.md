@@ -6,7 +6,7 @@ This file guides AI coding agents working on or extending the `cs-thesis-skill` 
 
 `cs-thesis-skill` is a modular, multi-platform Agent Skill repository tailored for **Computer Science Master's and PhD theses (计算机相关专业硕士/博士毕业论文)** in Chinese universities.
 
-Current v0.4.0 scope covers seven high-leverage architecture, diagramming, and related-work writing stages:
+Current v0.4.1 scope covers seven high-leverage architecture, diagramming, and related-work writing stages:
 1. `skills/thesis-brainstorming/` — Storyline synthesis, progressive ladder design, first-principles method necessity, key scientific problems.
 2. `skills/thesis-title/` — Title formulation, character budget, single-core unification, terminology hazard check, sub-chapter binding.
 3. `skills/thesis-outline/` — Master's vs. PhD chapter architecture, strict 3-level TOC symmetry, design rationale documentation, LaTeX sync.

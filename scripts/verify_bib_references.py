@@ -287,13 +287,42 @@ def audit_entry(item: dict) -> dict:
     return res
 
 
+def audit_related_work_prose(tex_paths: list[str]) -> list[str]:
+    """Scan Related Work .tex files for doctoral prose, citation-subject, and self-promo issues."""
+    issues: list[str] = []
+    banned_terms = [
+        ("第一人称", ["我们", "咱们", "笔者"]),
+        ("口语/提示词泄露", ["不过，", "门槛", "悄然", "凭空", "温和剖析"]),
+        ("AI 腔空泛词", ["颠覆性", "划时代", "赋能", "一举攻克", "痛点倒逼", "范式重构"]),
+    ]
+    for tp in tex_paths:
+        p = Path(tp)
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        # Strip comments
+        lines = [re.sub(r"(?<!\\)%.*$", "", ln) for ln in txt.splitlines()]
+        in_summary = False
+        for lineno, ln in enumerate(lines, 1):
+            if re.search(r"\\section\{本章小结\}", ln):
+                in_summary = True
+            if "文献\\cite" in ln:
+                issues.append(f"{p.name}:{lineno}: 禁止使用 '文献\\cite' 作施事主语，应改为 '<作者姓> 等人\\cite' 或方法名")
+            for cat, words in banned_terms:
+                for w in words:
+                    if w in ln:
+                        issues.append(f"{p.name}:{lineno}: 命中{cat} '{w}'")
+            if not in_summary and re.search(r"(针对上述|围绕这一|为此，).*本文在第", ln):
+                issues.append(f"{p.name}:{lineno}: 小节末不宜显式点明 '本文在第 X 章提出...'，建议留白由读者推断")
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify all BibTeX entries against DBLP, arXiv, and OpenAlex.")
     parser.add_argument("--bib", required=True, help="Path to .bib file")
     parser.add_argument("--tex", nargs="*", default=[], help="Optional .tex file(s) to cross-check citations")
+    parser.add_argument("--check-prose", action="store_true", help="Also audit .tex for doctoral prose, 文献\\cite, and subsection self-promo")
     parser.add_argument("--out", default=None, help="Optional JSON report output path")
     parser.add_argument("--workers", type=int, default=6, help="Concurrent API workers (default: 6)")
-    parser.add_argument("--offline", action="store_true", help="Run syntax and .tex cross-check only (skip network APIs)")
+    parser.add_argument("--offline", action="store_true", help="Run syntax, prose, and .tex cross-check only (skip network APIs)")
     args = parser.parse_args()
 
     bib_path = Path(args.bib).resolve()
@@ -323,8 +352,18 @@ def main() -> int:
         if tex_missing:
             print(f"  [ERROR] Missing citation keys: {sorted(tex_missing)}")
 
+    prose_issues: list[str] = []
+    if args.check_prose and args.tex:
+        prose_issues = audit_related_work_prose(args.tex)
+        if prose_issues:
+            print(f"\n[PROSE AUDIT ISSUES] ({len(prose_issues)}):")
+            for pi in prose_issues:
+                print(f"  - {pi}")
+        else:
+            print("[OK] Doctoral prose audit clean (0 first-person / 文献\\cite / AI-cliché / self-promo issues).")
+
     if args.offline:
-        return 1 if (syntax_errors or tex_missing) else 0
+        return 1 if (syntax_errors or tex_missing or prose_issues) else 0
 
     print(f"\nQuerying DBLP, arXiv, and OpenAlex for {len(items)} entries...")
     results: dict[str, dict] = {}
@@ -352,7 +391,7 @@ def main() -> int:
         Path(args.out).write_text(json.dumps(ordered, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"\n[SAVED] Full audit report -> {args.out}")
 
-    return 1 if (syntax_errors or tex_missing) else 0
+    return 1 if (syntax_errors or tex_missing or prose_issues) else 0
 
 
 if __name__ == "__main__":

@@ -42,12 +42,17 @@ python3 scripts/verify_bib_references.py \
 
 ---
 
-## 四、每改必编译与视觉质检闭环
+## 四、每改必编译、段末短尾行精修与 Overleaf 双向协同闭环
 
 1. **优先检测本地 TeX 引擎**：在 macOS 上除标准 `/Library/TeX/texbin/xelatex` 外，注意检查 `/opt/homebrew/bin/tectonic`（内置 XeTeX + BibTeX 多轮自动编译，单命令 `tectonic -X compile main.tex` 即可完成全套编译）。
 2. **核查编译日志 3 项指标**：
    - `0` 编译 Error；
    - BibTeX `.blg` 日志 `0` Warning（无缺失字段、无未定义引用）；
    - 定点检查修改章节是否存在 `Overfull \hbox` 或表格内 `Underfull \hbox (badness 10000)`。
-3. **PDF 抽页渲染肉眼终检**：可用 Ghostscript（`gs -sDEVICE=png16m -r150 -dFirstPage=N -dLastPage=N ...`）或 `pdftoppm` 渲染改动页（第 1 章双表页、第 2 章首页、小结表页、参考文献首末页），确认无表头单字折行、无旋转标签偏心、无缩写变小写。
-4. **Overleaf 同步检查**：上传覆盖修改后的 `.tex`/`.bib` 后，务必确认 Overleaf 编译器为 **XeLaTeX** 并点击 **Recompile** 验证 **0 errors**。
+3. **PDF 抽页渲染肉眼终检 + 段落短尾行精修**：
+   - 可用 Ghostscript（`gs -sDEVICE=png16m -r150 -dFirstPage=N -dLastPage=N ...`）或 `pdftoppm` 渲染改动页（第 1 章双表页、第 2 章正文页、小结表页、参考文献首末页），核查表头单字折行、旋转标签居中与国标大小写；
+   - **逐段检查末行饱满度**：若某段末行仅余 2～8 个孤字（如 `问题。`、`的输入与输出。`）或跨页出现 1 行孤行，精炼该段冗余虚词（如 `为了避免……反复重写各类复杂的……` → `为避免……重复实现……`）收紧一整行，或在语义自然处略作充实，使全章段落紧致匀称。
+4. **Overleaf 双向协同防覆盖铁律（Pull-Before-Push）**：
+   - 每次修改前，**必须先刷新 Overleaf 页面并读取最新编辑器源码**，与本地对比同步；
+   - **100% 保留作者在 Overleaf 上做的手动精修**（除非存在明确编译报错或事实硬伤，绝不回滚）；
+   - 本地完成增量修改与 PDF 编译核验后，再精准覆盖上传至 Overleaf 对应目录，确认编译器为 **XeLaTeX** 并触发 **Recompile** 验证 **0 errors**。

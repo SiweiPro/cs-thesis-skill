@@ -2,6 +2,17 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.4.1] - 2026-12-08
+
+### Improved
+- **Skill 7 (`thesis-related-work`) & `scripts/verify_bib_references.py`** — Hardened doctoral Related Work prose, layout, and Overleaf co-editing discipline from real thesis polishing iterations:
+  - **Author/Method-as-Subject citation rule**: bans `文献\cite{...}` as grammatical agent (`由文献[x]提出`), requiring `<Surname> 等人\cite{...}` (disambiguating shared surnames with initials) or direct method names.
+  - **Subtle limitation-only subsection closings**: subsections (`2.1`–`2.k`) conclude with 1–2 objective limitation sentences without explicit self-promoting `"本文在第 X 章提出…"` bridges, keeping cross-chapter synthesis cleanly in `2.6 本章小结`.
+  - **Uniform 3-sentence section opening formula**: standardizes topic-section (`2.2`–`2.k`) openings (`real-world scenario & data form → core long-horizon/modeling need → two-subsection roadmap`), eliminating defensive self-justification paragraphs.
+  - **Full-term parallel naming & anti-short-tail-line visual polish**: enforces consistent full-qualifier task enumeration across chapters and tightens 2–8 character loose paragraph tail lines during PDF visual QA.
+  - **Overleaf pull-before-push co-editing rule**: always reload & pull latest Overleaf `.tex` before editing, preserving 100% of user manual edits before incremental upload and XeLaTeX recompile verification.
+  - Added `--check-prose` automated linter to `scripts/verify_bib_references.py` catching first-person pronouns, `文献\cite`, colloquialisms/AI clichés, and explicit subsection self-promotion.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
