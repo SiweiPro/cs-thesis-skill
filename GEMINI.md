@@ -11,5 +11,6 @@
 - 研究内容“关键问题”配图生成：`skills/thesis-chapter-problem-figure/SKILL.md`
 - 研究内容“方法框架”配图生成：`skills/thesis-chapter-method-figure/SKILL.md`
 - 第2章《相关工作》撰写与文献/双表核验：`skills/thesis-related-work/SKILL.md`
+- 第1章《绪论》撰写、图表演进、通俗精调与防查重：`skills/thesis-intro-writing/SKILL.md`
 
 遵循原则：一次只问一个聚焦问题；不编造未核实的数据或文献；研究总图优先通过 `scripts/generate_thesis_overview.py` 输出原生可编辑的 `.pptx` 和 `.drawio` 文件。

@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, or thesis-related-work.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, or thesis-intro-writing.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -38,6 +38,10 @@ Stage 6: 各章“方法框架”配图生成 (thesis-chapter-method-figure)
         ▼
 Stage 7: 第2章《相关工作》撰写与双表/文献核验 (thesis-related-work)
    门禁产物：第1章纯关键词同构 ✓/✗ 双表 + 第2章正式客观博士语体正文 + 100% 真实多源核验 main.bib + 编译渲染质检闭环
+        │
+        ▼
+Stage 8: 第1章《绪论》撰写、图表演进、通俗精调与防查重 (thesis-intro-writing)
+   门禁产物：同页着色双表 + 矢量 PDF 四象限图 + 精炼三段式挑战 + 首现高亮与“人话”机制阐述 + 一章一句防查重结构安排 + PDF 行宽/TeX Live 对标质检
 ```
 
 ## 阶段识别与技能路由表
@@ -51,6 +55,7 @@ Stage 7: 第2章《相关工作》撰写与双表/文献核验 (thesis-related-w
 | “帮我画各研究内容的‘关键问题’配图”、“把原论文英文 intro 图汉化复用”、“生成 X.1 关键问题可编辑 PPTX 和中间图”、“把紫色/塑料感方框换成深藏青哑光风格” | `thesis-chapter-problem-figure` | 必须读取定稿目录 `X.1 关键问题` 与 `X.2 核心机制`，盘点已有原论文图源；逐页打样防覆盖 |
 | “帮我画各章中文 method 方法架构图”、“把英文顶会方法图翻译成中文但质感变差了”、“统一全册方法图字体/线宽/箭头风格”、“把文字太多的方法图改成图文并茂 + LaTeX 公式”、“打开 PPTX 部分图片/公式显示不出来” | `thesis-chapter-method-figure` | 必须先分三轨（原图精译/风格继承/跨范式重构）并核对 `X.2.x` 模块名；强制衬线体、ECMA-376 `rPr` 顺序、原子写入与 CRC 体检 |
 | “帮我写第2章相关工作”、“设计第1章任务与方法对比双表（对勾叉叉）”、“把相关工作改成正式博士论文语体（去我们/去口语）”、“核验 main.bib 文献是否真实存在以及作者/年份/会议是否准确”、“编译 PDF 并同步到 Overleaf” | `thesis-related-work` | 严禁将“任务演进”等同于“方法演进”；必须以任务特点驱动方法匹配，100% 实查 DBLP/arXiv/OpenAlex 真实文献，每改必编译并视觉核验 |
+| “帮我写/精调第1章绪论”、“把表1-1和表1-2放同一页并加底纹对应”、“画图1-1四象限复杂度递进图并矢量导出”、“1.2研究现状与挑战写得太细了要精炼成三段式”、“1.3这段机制写得太晦涩改成人能看懂的话”、“精简1.4结构安排避免查重”、“把这段字数补到第四行中段”、“对标标杆模板检查 Overleaf 格式和 TeX Live 版本” | `thesis-intro-writing` | 先从 Overleaf 拉取最新源码保留手动修改；PPT/Keynote 插图一律转矢量 PDF；1.3 首次方法名强制加粗+缩写字母加粗下划线；1.4 严格过内外 n-gram 查重与 PDF 反短尾行检查 |
 
 ## 指令优先级
 

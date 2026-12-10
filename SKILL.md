@@ -16,7 +16,7 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 3. **口径全仓唯一**：论文总题目、研究内容小节标题、框架依据文档、研究总图文字四处严格锁定、零偏差同步。
 4. **图表原生可编辑**：毕业论文总图与机理图优先生成原生可编辑的 `.pptx` / `.drawio` 矢量源文件，拒绝无法修改文字的纯位图和卡通化风格。
 
-## 当前已实现技能（v0.4.1）
+## 当前已实现技能（v0.5.0）
 
 | 序号 | 技能名称 | 路径 | 适用阶段与核心产出 |
 |------|----------|------|--------------------|
@@ -28,11 +28,12 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 | 5 | `thesis-chapter-problem-figure` | `skills/thesis-chapter-problem-figure/SKILL.md` | 各章“关键问题（X.1）”配图：图+词组极简表达、原论文图忠实汉化、双轨可编辑 `.pptx` + `mid_results.pptx`、哑光深调方框与局部精准换肤 |
 | 6 | `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架（X.2）”配图：三轨构建法、衬线学术排版统一、图文并茂贡献放大、600 DPI STIX 公式嵌图、ECMA-376 `rPr` 排序修复与原子防损坏质检 |
 | 7 | `thesis-related-work` | `skills/thesis-related-work/SKILL.md` | 第2章《相关工作》撰写与第1章任务—方法同构 `✓/✗` 双表设计、正式博士语体与克制局限衔接、四源多 API 100% 真实文献核验（`verify_bib_references.py`）与编译质检闭环 |
+| 8 | `thesis-intro-writing` | `skills/thesis-intro-writing/SKILL.md` | 第1章《绪论》撰写与精调：同页着色双表、矢量 PDF 四象限递进图、三段式研究现状与挑战、首现高亮与“人话”机制阐述、一章一句防查重结构安排、PDF 控行/反短尾行与 Overleaf TeX Live 对标（`check_intro_quality.py`） |
 
 ## 推荐协作顺序
 
 ```text
-[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work
+[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing
 ```
 
 每完成一个阶段，都应回写到论文项目的 `plan/` 目录（或根目录核心文档）并由用户确认后再进入下一阶段。

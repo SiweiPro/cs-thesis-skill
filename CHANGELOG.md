@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.5.0] - 2026-12-10
+
+### Added
+- **Skill 8: `thesis-intro-writing`** — End-to-end Chapter 1 Introduction (`第1章 绪论`) drafting, diagram/table integration, plain-language polishing, anti-plagiarism roadmap condensation, and PDF/Overleaf layout QA (`skills/thesis-intro-writing/`):
+  - **5-section doctoral architecture & color-coded twin tables** (`references/section-architecture-and-prose.md`): structured 5-step `1.1` narrative with orthogonal task classification, citation anchoring, same-page color-mapped twin tables (`\cellcolor` + `hhline` + aligned `✓/✗` discriminant columns), separate task–method alignment reasoning, and native PPT/Keynote → vector PDF `sidewaysfigure` 2D complexity-progression diagramming (`1.2.1`).
+  - **Concise 3-paragraph challenge subsections & plain-language contribution rewrites**: enforces high-level introduction-style `1.2.x` challenge sections (`macro trends → two core limitations tied to figure → single-sentence challenge + figure`), bold-underlined acronym letter highlighting (`\textbf{\underline{...}}`) on first method mentions in `1.3.x`, and a concrete "jargon wall → plain academic prose" rewrite clinic that translates dense multi-clause method descriptions into clear step-by-step mechanisms.
+  - **Anti-plagiarism `1.4` roadmap, PDF line-budget tuning & Overleaf TeX Live alignment** (`references/anti-plagiarism-and-layout-qa.md`): 1-sentence-per-chapter roadmap design preventing both external template overlap (`<9` chars) and internal self-repetition (`<12` chars), 33-CJK-char/line visual polish eliminating 1–7 char short tail lines and sparse trailing pages, and Overleaf TeX Live version compatibility checks (`ctexpatch`, `gbt7714`, `Recompile from scratch`).
+  - **Reusable Chapter 1 linter `scripts/check_intro_quality.py`**: zero-dependency Python CLI auditing prose formality, readability/overlong clauses, raster vs. vector figure hygiene, `1.3.x` acronym highlighting, and both internal & reference-thesis n-gram overlap checks.
+- Registered Stage 8 (`thesis-intro-writing`) across `using-cs-thesis`, `SKILL.md`, `README.md`, `README_EN.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `scripts/check_skill_integrity.py`, and plugin manifests (`0.5.0`).
+
 ## [0.4.1] - 2026-12-08
 
 ### Improved
