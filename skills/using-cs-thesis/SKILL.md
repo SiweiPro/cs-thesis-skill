@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, or thesis-intro-writing.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, thesis-intro-writing, or thesis-method-writing.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -42,6 +42,10 @@ Stage 7: 第2章《相关工作》撰写与双表/文献核验 (thesis-related-w
         ▼
 Stage 8: 第1章《绪论》撰写、图表演进、通俗精调与防查重 (thesis-intro-writing)
    门禁产物：同页着色双表 + 矢量 PDF 四象限图 + 精炼三段式挑战 + 首现高亮与“人话”机制阐述 + 一章一句防查重结构安排 + PDF 行宽/TeX Live 对标质检
+        │
+        ▼
+Stage 9: 核心方法章（X.1 与 X.2）撰写、数学自检与通俗打磨 (thesis-method-writing)
+   门禁产物：单一方法名统摄 + 去冗余模块业务合理化与方法图同步 + 矢量 PDF 关键问题/方法图 + subsubsection 层级与无随意标粗 + 零维度漏洞公式与“人话”图注 + 紧凑单行表格与 Overleaf 验收
 ```
 
 ## 阶段识别与技能路由表
@@ -56,6 +60,7 @@ Stage 8: 第1章《绪论》撰写、图表演进、通俗精调与防查重 (th
 | “帮我画各章中文 method 方法架构图”、“把英文顶会方法图翻译成中文但质感变差了”、“统一全册方法图字体/线宽/箭头风格”、“把文字太多的方法图改成图文并茂 + LaTeX 公式”、“打开 PPTX 部分图片/公式显示不出来” | `thesis-chapter-method-figure` | 必须先分三轨（原图精译/风格继承/跨范式重构）并核对 `X.2.x` 模块名；强制衬线体、ECMA-376 `rPr` 顺序、原子写入与 CRC 体检 |
 | “帮我写第2章相关工作”、“设计第1章任务与方法对比双表（对勾叉叉）”、“把相关工作改成正式博士论文语体（去我们/去口语）”、“核验 main.bib 文献是否真实存在以及作者/年份/会议是否准确”、“编译 PDF 并同步到 Overleaf” | `thesis-related-work` | 严禁将“任务演进”等同于“方法演进”；必须以任务特点驱动方法匹配，100% 实查 DBLP/arXiv/OpenAlex 真实文献，每改必编译并视觉核验 |
 | “帮我写/精调第1章绪论”、“把表1-1和表1-2放同一页并加底纹对应”、“画图1-1四象限复杂度递进图并矢量导出”、“1.2研究现状与挑战写得太细了要精炼成三段式”、“1.3这段机制写得太晦涩改成人能看懂的话”、“精简1.4结构安排避免查重”、“把这段字数补到第四行中段”、“对标标杆模板检查 Overleaf 格式和 TeX Live 版本” | `thesis-intro-writing` | 先从 Overleaf 拉取最新源码保留手动修改；PPT/Keynote 插图一律转矢量 PDF；1.3 首次方法名强制加粗+缩写字母加粗下划线；1.4 严格过内外 n-gram 查重与 PDF 反短尾行检查 |
+| “帮我写第3/4/5/6章的 X.1 关键问题和 X.2 方法部分”、“把小论文改写成学位论文方法章（去除多余重编码/辅助模块）”、“新建关键问题.pptx和mid_results.pptx导出矢量PDF”、“检查公式维度有没有盲审漏洞”、“把图注和公式说明改得更通俗少废话”、“把方法章表格调得更紧凑美观”、“把textbf小标题全改成subsubsection” | `thesis-method-writing` | 全章统一单一方法名（X.1 与图不混用小论文昵称）；去冗余模块须同步业务合理化并清洗方法图；逐式验算矩阵维度与下标一致；PPTX 彻底解包 `<mc:AlternateContent>` 英文残影；Overleaf Pull-Before-Push |
 
 ## 指令优先级
 
