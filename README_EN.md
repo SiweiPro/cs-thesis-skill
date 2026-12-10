@@ -2,9 +2,18 @@
 
 > 📄 中文版说明: [README.md](README.md)
 
-A modular, multi-platform Agent Skill repository designed specifically for **Computer Science Master's and PhD theses** (计算机相关专业硕士/博士毕业论文).
+A modular, multi-platform Agent Skill repository built specifically for **Computer Science Master's and PhD theses** (计算机相关专业硕士/博士毕业论文).
 
-Instead of generic prose polishing, `cs-thesis-skill` focuses on the highest-leverage structural bottlenecks in CS graduate theses: synthesizing disparate papers into a coherent storyline, defending titles against blind-review terminology traps, enforcing symmetric 3-level chapter outlines, and generating **natively editable** overview figures (`.pptx` and `.drawio`).
+### ✍️ Why I Built This (Battle-Tested in Live PhD Thesis Writing)
+
+I am currently writing my own CS PhD dissertation—synthesizing my **5 CCF-A + 2 CCF-B** papers into a single coherent thesis. Along the way, I realized that having published papers does not automatically make dissertation writing smooth: weaving disparate papers into a blind-review-proof storyline, drawing natively editable vector diagrams, verifying every citation, and turning stiff AI-style phrasing into clear doctoral prose are all real pain points.
+
+So instead of keeping my workflow private, I packaged **the exact process I use to coach my coding/writing agent through my own dissertation** into reusable skills:
+
+- **Battle-tested, not theoretical prompts**: Every workflow, quality gate, and Python script in this repo has been refined through real drafting, figure iteration, LaTeX compilation, and Overleaf polishing on my own thesis.
+- **Continuously updated as I write**: Each time I finish a chapter and iron out new pitfalls, the verified workflow gets distilled and pushed here (currently **v0.5.0**, covering top-level planning, all key figures, and Chapters 1–2; method/experiment chapters, abstract polishing, and blind-review Q&A are next).
+
+If you're writing a CS Master's or PhD thesis, I hope these battle-tested skills save you hours of trial and error. **If you find this repo helpful, please consider leaving a Star ⭐ to follow along with upcoming chapters!**
 
 ## Current Skills (v0.5.0)
 
