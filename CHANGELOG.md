@@ -5,11 +5,12 @@ All notable changes to `cs-thesis-skill` will be documented in this file.
 ## [Unreleased]
 
 ### Added (WIP on `feat/thesis-method-writing`)
-- **Skill 9: `thesis-method-writing`** — Initial chapter-method drafting & polishing workflow (`X.1 关键问题` + `X.2 核心方法阐述`) distilled from Chapter 3 iteration (`skills/thesis-method-writing/`), to be expanded iteratively across remaining method chapters before the next version release:
+- **Skill 9: `thesis-method-writing`** — Core method-chapter drafting & polishing workflow (`X.1 关键问题` + `X.2 核心方法阐述`) iteratively distilled across Chapters 3 & 4 (`skills/thesis-method-writing/`), to be further enriched through remaining method chapters before the next version release:
   - Single-method naming discipline (banning secondary paper nicknames in `X.1`/figures), true pipeline chronological ordering for baselines, and live-verified citations for classic degradation phenomena.
-  - Small-paper-to-thesis de-redundancy justification (industrial data-warehouse pre-existing summary texts + frozen `Tokenizer`) synchronized with targeted slide-only method-diagram updates (`references/method-prose-and-math-qa.md`).
-  - Blind-review math dimension & index audits (explicitly catching $D$ vs. $V$ mismatches and aligning indices across text, equations, and pseudocode), strict `\subsubsection` hierarchy without arbitrary bolding, and plain-language formula/caption rewrites.
-  - Compact single-line LaTeX table recipe (`\small`, `tblBlue!85`, zero cell-rule gaps), Chinese `algorithm2e` setup, anti-blockage float sizing, `<mc:AlternateContent>` English ghost cleanup, and PowerPoint → Ghostscript vector PDF cropping (`references/latex-tables-floats-and-figs.md`).
+  - Small-paper-to-thesis de-redundancy justification (industrial data-warehouse pre-existing summary texts + frozen `Tokenizer`) and downstream evaluation-probe boundary framing synchronized with targeted slide-only method-diagram updates (`references/method-prose-and-math-qa.md`).
+  - Horizontal side-by-side (`~2:1`) two-panel key-problem figures with post-scale text-bubble audit and SHA-256-safe multi-chapter incremental PPTX merging (`references/latex-tables-floats-and-figs.md`).
+  - Conclusion-first figure captions (stating takeaways/implications instead of visual surface narration), concise 3-step pilot-study-to-limitation narrative avoiding faulty paradigm-selection leaps, blind-review math dimension & index audits, strict `\subsubsection` hierarchy without arbitrary bolding, and plain-language formula/caption rewrites.
+  - Compact single-line LaTeX table recipe (`\small`, `tblBlue!85`, zero cell-rule gaps), Chinese `algorithm2e` setup, anti-blockage float sizing, `<mc:AlternateContent>` English ghost cleanup, PowerPoint → Ghostscript vector PDF cropping, and automated PDF text-layer `<4-char` short-tail-line & pseudocode line-wrap sweeping.
 
 ## [0.5.0] - 2026-12-10
 

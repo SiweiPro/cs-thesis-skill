@@ -15,7 +15,7 @@
 | `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/SKILL.md` | 各章“方法框架”配图：三轨分型构建、中英衬线质感统一、图文并茂贡献放大、STIX 高清公式、ECMA-376 `rPr` 修复与原子保存防损坏质检 |
 | `thesis-related-work` | `skills/thesis-related-work/SKILL.md` | 第2章《相关工作》与第1章任务—方法同构 `✓/✗` 双表：去“方法演进”误区、正式客观博士语体、100% 多 API 真实文献核验（`verify_bib_references.py`）与每改必编译质检 |
 | `thesis-intro-writing` | `skills/thesis-intro-writing/SKILL.md` | 第1章《绪论》撰写与精调：同页着色双表、矢量 PDF 四象限递进图、三段式挑战、首现高亮与“人话”机制改写、一章一句防查重结构安排、PDF 控行质检与 Overleaf TeX Live 对标（`check_intro_quality.py`） |
-| `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（`X.1` 与 `X.2`）撰写与打磨（开发中）：单一命名统摄、小论文去冗余模块合理化与图文同步、`\subsubsection` 层级规范、公式维度/下标盲审自检、通俗少废话图注与推导、紧凑单行表格与防阻塞浮动排布 |
+| `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（`X.1` 与 `X.2`）撰写与打磨（开发中）：单一命名、去冗余/评估探针口径、水平双子图与多章无损增量合并、结论先行图注、`\subsubsection` 层级、公式维度/下标盲审自检、紧凑单行表格、防阻塞浮动排布与 PDF `<4 字` 短尾行清零 |
 
 ## 执行规则
 
