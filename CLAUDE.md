@@ -6,7 +6,7 @@ This file guides AI coding agents working on or extending the `cs-thesis-skill` 
 
 `cs-thesis-skill` is a modular, multi-platform Agent Skill repository tailored for **Computer Science Master's and PhD theses (计算机相关专业硕士/博士毕业论文)** in Chinese universities.
 
-Current v0.5.0 scope covers eight high-leverage architecture, diagramming, and core-chapter writing stages:
+Current v0.6.0 scope covers nine high-leverage architecture, diagramming, and core-chapter writing stages:
 1. `skills/thesis-brainstorming/` — Storyline synthesis, progressive ladder design, first-principles method necessity, key scientific problems.
 2. `skills/thesis-title/` — Title formulation, character budget, single-core unification, terminology hazard check, sub-chapter binding.
 3. `skills/thesis-outline/` — Master's vs. PhD chapter architecture, strict 3-level TOC symmetry, design rationale documentation, LaTeX sync.
@@ -15,6 +15,7 @@ Current v0.5.0 scope covers eight high-leverage architecture, diagramming, and c
 6. `skills/thesis-chapter-method-figure/` — Per-chapter `X.2` core method architecture figure workflow: three-track construction, serif academic typography (`Songti SC` + `Times New Roman`), pictorial-first contribution layout, 600 DPI STIX LaTeX rendering, ECMA-376 `<a:rPr>` ordering, atomic CRC-safe saving, and lossless multi-slide merge (`scripts/method_pptx_toolkit.py`).
 7. `skills/thesis-related-work/` — Chapter 2 Related Work drafting & Chapter 1 paired pure-keyword `✓/✗` task–method tables, formal impersonal doctoral prose with gentle 1–2 sentence per-subsection limitations, 100% live multi-API citation verification (`scripts/verify_bib_references.py`), and compile-after-every-edit PDF/Overleaf QA.
 8. `skills/thesis-intro-writing/` — Chapter 1 Introduction drafting & polishing: same-page color-coded task–method twin tables, vector-PDF 2D complexity-progression landscape figure (`sidewaysfigure`), concise 3-paragraph challenge subsections, bold-underlined method first mentions & plain-language mechanism rewrites, anti-plagiarism 1-sentence-per-chapter roadmap, PDF line-fill/short-tail-line tuning, Overleaf TeX Live version alignment, and automated linting (`scripts/check_intro_quality.py`).
+9. `skills/thesis-method-writing/` — Core method chapters (`X.1` & `X.2`) drafting & publication-grade polishing distilled across four CS PhD method chapters: single-name & core-cause pruning (with cross-chapter sync), 3-step opening causal chain with concept-anchored citations, industrial de-redundancy & evaluation-probe framing, full-width horizontal banner + `wraptable` task comparison layout, OOXML scaling-fidelity localization & SHA-256-safe multi-chapter PPTX merging, parallel `Definition X.3` formalization, 7-point blind-review math/mask/prefix/portable-macro audit, plain-language anti-jargon rewrites across `X.1–X.2.5`, compact single-line tables & flush equation numbers, PDF `<4-char` tail / page-top colon widow sweeping, and Overleaf pull-before-push QA.
 
 Entry router: `skills/using-cs-thesis/SKILL.md`.
 

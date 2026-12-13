@@ -6,16 +6,16 @@ A modular, multi-platform Agent Skill repository built specifically for **Comput
 
 ### ✍️ Why I Built This (Battle-Tested in Live PhD Thesis Writing)
 
-I am currently writing my own CS PhD dissertation—synthesizing my **5 CCF-A + 2 CCF-B** papers into a single coherent thesis. Along the way, I realized that having published papers does not automatically make dissertation writing smooth: weaving disparate papers into a blind-review-proof storyline, drawing natively editable vector diagrams, verifying every citation, and turning stiff AI-style phrasing into clear doctoral prose are all real pain points.
+I am currently writing my own CS PhD dissertation—synthesizing several papers from my PhD into a single coherent thesis. Along the way, I realized that having published papers does not automatically make dissertation writing smooth: weaving disparate papers into a blind-review-proof storyline, drawing natively editable vector diagrams, verifying every citation, and turning stiff AI-style phrasing into clear doctoral prose are all real pain points.
 
 So instead of keeping my workflow private, I packaged **the exact process I use to coach my coding/writing agent through my own dissertation** into reusable skills:
 
 - **Battle-tested, not theoretical prompts**: Every workflow, quality gate, and Python script in this repo has been refined through real drafting, figure iteration, LaTeX compilation, and Overleaf polishing on my own thesis.
-- **Continuously updated as I write**: Each time I finish a chapter and iron out new pitfalls, the verified workflow gets distilled and pushed here (currently **v0.5.0**, covering top-level planning, all key figures, and Chapters 1–2; method/experiment chapters, abstract polishing, and blind-review Q&A are next).
+- **Continuously updated as I write**: Each time I finish a chapter and iron out new pitfalls, the verified workflow gets distilled and pushed here (currently **v0.6.0**, covering top-level planning, all key figures, Chapters 1–2, and **all four core method chapters (`X.1` & `X.2`)**; experiment chapters, abstract polishing, and blind-review Q&A are next).
 
 If you're writing a CS Master's or PhD thesis, I hope these battle-tested skills save you hours of trial and error. **If you find this repo helpful, please consider leaving a Star ⭐ to follow along with upcoming chapters!**
 
-## Current Skills (v0.5.0)
+## Current Skills (v0.6.0)
 
 | Skill | Path | Purpose |
 |---|---|---|
@@ -28,6 +28,7 @@ If you're writing a CS Master's or PhD thesis, I hope these battle-tested skills
 | `thesis-chapter-method-figure` | `skills/thesis-chapter-method-figure/` | Per-chapter `X.2` core method architecture diagram workflow: three-track construction, unified serif academic typography (`Songti SC` + `Times New Roman`), pictorial-first contribution layout, 600 DPI STIX LaTeX rendering, strict ECMA-376 `<a:rPr>` ordering, atomic CRC-safe saving, and lossless multi-slide merge (`scripts/method_pptx_toolkit.py`) |
 | `thesis-related-work` | `skills/thesis-related-work/` | Chapter 2 Related Work drafting & Chapter 1 paired pure-keyword `✓/✗` task–method tables, formal impersonal doctoral prose with gentle 1–2 sentence limitations per subsection, live multi-API citation verification (`scripts/verify_bib_references.py` via DBLP/arXiv/OpenAlex), and compile-after-every-edit PDF/Overleaf QA |
 | `thesis-intro-writing` | `skills/thesis-intro-writing/` | Chapter 1 Introduction drafting & polishing: same-page color-coded task–method twin tables, native vector-PDF 2D complexity-progression landscape figure (`sidewaysfigure`), concise 3-paragraph challenge subsections, bold-underlined method first mentions & plain-language mechanism rewrites, anti-plagiarism 1-sentence-per-chapter roadmap, PDF line-fill/short-tail-line tuning, Overleaf TeX Live version alignment, and automated linting (`scripts/check_intro_quality.py`) |
+| `thesis-method-writing` | `skills/thesis-method-writing/` | Core method chapters (`X.1` & `X.2`) drafting & publication-grade polishing distilled across four CS PhD method chapters: single-name & core-cause pruning (with cross-chapter sync), 3-step opening causal chain with concept-anchored citations, industrial de-redundancy & evaluation-probe boundaries, full-width horizontal banner + `wraptable` task comparison layout (no chapter-number labels or parenthetical clutter), OOXML scaling-fidelity localization & SHA-256-safe multi-chapter PPTX merging, parallel `Definition X.3` formalization, 7-point blind-review math/mask/prefix/portable-macro audit, plain-language anti-jargon rewrites across `X.1–X.2.5`, compact single-line tables & flush equation numbers, PDF `<4-char` tail / page-top colon widow sweeping, and Overleaf pull-before-push QA |
 
 ## Quick Start
 
@@ -63,7 +64,7 @@ python3 ~/.agents/repos/cs-thesis-skill/scripts/check_skill_integrity.py
 
 ## Roadmap
 
-Built iteratively alongside active CS PhD thesis writing. Planned next modules include method/experiment chapter drafting, de-AI academic polishing, and blind-review Q&A simulation.
+Built iteratively alongside active CS PhD thesis writing. Completed through **v0.6.0** (planning, figures, Chapters 1–2, and all four core method chapters). Planned next modules include experiment chapters (`v0.7.0`), de-AI abstract & prose polishing (`v0.8.0`), and blind-review Q&A simulation (`v0.9.0`).
 
 ## Acknowledgements
 
