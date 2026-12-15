@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, thesis-intro-writing, or thesis-method-writing.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, thesis-intro-writing, thesis-method-writing, or thesis-experiment-writing.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -46,6 +46,10 @@ Stage 8: 第1章《绪论》撰写、图表演进、通俗精调与防查重 (th
         ▼
 Stage 9: 核心方法章（X.1 与 X.2）撰写、数学自检与通俗打磨 (thesis-method-writing)
    门禁产物：单一方法名统摄 + 去冗余模块业务合理化与方法图同步 + 矢量 PDF 关键问题/方法图 + subsubsection 层级与无随意标粗 + 零维度漏洞公式与“人话”图注 + 紧凑单行表格与 Overleaf 验收
+        │
+        ▼
+Stage 10: 核心方法章实验评估与小结（X.3 与 X.4）撰写、重绘与版面质检 (thesis-experiment-writing)
+   门禁产物：与 X.2 零穿帮口径 + 全面脱敏与公开数据集规范 + 多数据集统一横置 sidewaystable（免疫 colortbl+multirow / ulem 暗坑）+ Songti+Times New Roman 中文矢量实验图与汉化案例图 + 在线实查升级基线文献 + 拼图填平 flushbottom 留白与两段式本章小结
 ```
 
 ## 阶段识别与技能路由表
@@ -61,6 +65,7 @@ Stage 9: 核心方法章（X.1 与 X.2）撰写、数学自检与通俗打磨 (t
 | “帮我写第2章相关工作”、“设计第1章任务与方法对比双表（对勾叉叉）”、“把相关工作改成正式博士论文语体（去我们/去口语）”、“核验 main.bib 文献是否真实存在以及作者/年份/会议是否准确”、“编译 PDF 并同步到 Overleaf” | `thesis-related-work` | 严禁将“任务演进”等同于“方法演进”；必须以任务特点驱动方法匹配，100% 实查 DBLP/arXiv/OpenAlex 真实文献，每改必编译并视觉核验 |
 | “帮我写/精调第1章绪论”、“把表1-1和表1-2放同一页并加底纹对应”、“画图1-1四象限复杂度递进图并矢量导出”、“1.2研究现状与挑战写得太细了要精炼成三段式”、“1.3这段机制写得太晦涩改成人能看懂的话”、“精简1.4结构安排避免查重”、“把这段字数补到第四行中段”、“对标标杆模板检查 Overleaf 格式和 TeX Live 版本” | `thesis-intro-writing` | 先从 Overleaf 拉取最新源码保留手动修改；PPT/Keynote 插图一律转矢量 PDF；1.3 首次方法名强制加粗+缩写字母加粗下划线；1.4 严格过内外 n-gram 查重与 PDF 反短尾行检查 |
 | “帮我写第3/4/5/6章的 X.1 关键问题和 X.2 方法部分”、“把小论文改写成学位论文方法章（去除多余重编码/辅助模块或定位于评估探针）”、“关键问题图画成水平通栏+任务对比表用 wraptable 文字环绕且不写第几章”、“删掉次要工程枝节并同步第2章口径”、“把步级熵也按定义5.3格式写”、“把 X.1/X.2.2/X.2.3/X.2.5 这段黑话改成能看懂的人话”、“把整章少于4字的短尾行和页首冒号寡行全缩上去一行”、“检查公式维度/掩码/下标和数学宏兼容性”、“把方法章表格调得更紧凑美观”、“把textbf小标题全改成subsubsection” | `thesis-method-writing` | 全章统一单一方法名并聚焦核心主因（联动同步第2章）；开篇按三步因果顺叙就地配引；关键问题采用水平通栏图（去冗余括号）+ `wraptable` 环绕表（无第几章、去括号）；原图缩放汉化须保主题色、缩隐式线宽与 `sm` 箭帽且多章无损合并；逐式验算维度、显式掩码 $M_{i,j}$、前缀下标与可移植宏（`\not\preceq`）；长公式编号不掉行；编译后扫描 PDF 文本层清零 `<4 字` 孤尾行、页首冒号寡行与伪代码微折；Overleaf 含重连全程 Pull-Before-Push + 错字纠偏 |
+| “帮我写第3/4/5/6章的 X.3 性能验证和 X.4 本章小结”、“把主实验表和公开数据集泛化表合成一张横置 sidewaystable”、“把实验绘图脚本的数据重绘成中文衬线矢量 PDF 并汉化 Case Study PPTX”、“不要提公开数据集是合成的且把企业/平台名全部脱敏”、“把不同基座模型适配性调到零样本分析后面”、“填平某页中段 flushbottom 拉伸出来的空白”、“在线实查升级新增基线文献并同步 Overleaf” | `thesis-experiment-writing` | 与 `X.2` 去冗余模块及公式下标 100% 锁死；企业实名全局脱敏配隐私脚注、公开基准统一中性命名；合表采用 `sidewaystable` + `\multirow{-2}` 着色表头 + `\underline` 次优；原始数据重绘 `Songti SC + Times New Roman` 矢量图逐像素消碰撞、案例 PPTX 保原稿汉化裁边；多图小节后加 `\FloatBarrier`；拼图目视消灭 `\flushbottom` 留白并清零 `<4 字` 短尾行；Overleaf 全程 Pull-Before-Push |
 
 ## 指令优先级
 

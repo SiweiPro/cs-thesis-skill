@@ -16,7 +16,7 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 3. **口径全仓唯一**：论文总题目、研究内容小节标题、框架依据文档、研究总图文字四处严格锁定、零偏差同步。
 4. **图表原生可编辑**：毕业论文总图与机理图优先生成原生可编辑的 `.pptx` / `.drawio` 矢量源文件，拒绝无法修改文字的纯位图和卡通化风格。
 
-## 当前已实现技能（v0.6.0）
+## 当前已实现技能（v0.7.0）
 
 | 序号 | 技能名称 | 路径 | 适用阶段与核心产出 |
 |------|----------|------|--------------------|
@@ -30,11 +30,12 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 | 7 | `thesis-related-work` | `skills/thesis-related-work/SKILL.md` | 第2章《相关工作》撰写与第1章任务—方法同构 `✓/✗` 双表设计、正式博士语体与克制局限衔接、四源多 API 100% 真实文献核验（`verify_bib_references.py`）与编译质检闭环 |
 | 8 | `thesis-intro-writing` | `skills/thesis-intro-writing/SKILL.md` | 第1章《绪论》撰写与精调：同页着色双表、矢量 PDF 四象限递进图、三段式研究现状与挑战、首现高亮与“人话”机制阐述、一章一句防查重结构安排、PDF 控行/反短尾行与 Overleaf TeX Live 对标（`check_intro_quality.py`） |
 | 9 | `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（第3～6章 `X.1` 与 `X.2`）撰写与出版级打磨：单一命名与主因聚焦（含跨章同步）、开篇三步因果精准配引、去冗余/评估探针界定、水平通栏图 + `wraptable` 环绕表、原图缩放保真与多章无损合并、盲审级公式自检与“说人话”去黑话改写、单行紧凑表格与防掉行公式、PDF 寡尾行清零及 Overleaf Pull-Before-Push 验收 |
+| 10 | `thesis-experiment-writing` | `skills/thesis-experiment-writing/SKILL.md` | 核心方法章实验评估与小结（`X.3` 与 `X.4`）全链路撰写与重绘：与 `X.2` 零穿帮口径、全面企业脱敏与公开数据集规范、多数据集统一横置 `sidewaystable`（修复 `colortbl+multirow` 遮字与 `ulem` 下划线报错）、`Songti SC + Times New Roman` 中文矢量数据图重绘与案例 PPTX 高精汉化、多源 API 升级基线文献、`\FloatBarrier` 锁图与拼图填平 `\flushbottom` 留白、两段式本章小结 |
 
 ## 推荐协作顺序
 
 ```text
-[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing ──▶ [9] thesis-method-writing
+[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing ──▶ [9] thesis-method-writing ──▶ [10] thesis-experiment-writing
 ```
 
 每完成一个阶段，都应回写到论文项目的 `plan/` 目录（或根目录核心文档）并由用户确认后再进入下一阶段。

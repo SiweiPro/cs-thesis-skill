@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.7.0] - 2026-12-16
+
+### Added
+- **Skill 10: `thesis-experiment-writing`** — Complete core method-chapter performance evaluation (`X.3 性能验证`) and chapter summary (`X.4 本章小结`) drafting, table engineering, vector chart re-plotting, and page-fill visual QA workflow (`skills/thesis-experiment-writing/`):
+  - **Cross-section terminology lock, enterprise anonymization & neutral public-dataset framing** (`references/exp-structure-and-tables.md`): guarantees zero leakage of auxiliary modules stripped in `X.2`, repairs legacy plotting-script notation typos (`MTF_MLP → MTA_MLP`, `NTP → NTeP`), enforces full platform/corporate anonymization paired with a formal privacy compliance footnote, standardizes neutral "公开数据集" naming without undermining reproducibility claims, and syncs any section title/order updates across `.tex`, section roadmap prose, and the thesis outline.
+  - **Unified multi-dataset landscape `sidewaystable` & LaTeX table pitfall immunity**: merges private + public evaluation tables into one clean 14-column landscape `sidewaystable` (`表 X-4`) with shaded bold best, underlined second-best, and red absolute-gain summary rows; fixes `ulem` `\ul{...}` crashes on `$...$` math cells (via `\underline`), prevents `colortbl` `\rowcolor` from erasing `\multirow{2}` headers (via `\multirow{-2}` on row 2), and eliminates `\texttt` subscript nesting errors & narrow-column micro-wraps.
+  - **Academic serif vector chart re-plotting & Case Study `.pptx` localization** (`references/vector-charts-and-page-qa.md`): re-plots exact real numerical data from raw scripts into 300 DPI `Songti SC + Times New Roman` + STIX vector PDFs with 4 battle-tested multi-subplot collision-prevention recipes (bubble-scale clearance, right-margin white-pill reference labels, dual-`y` `ylim` separation, staggered dual-baseline badges); localizes Case Study `.pptx` working copies without touching originals under strict ECMA-376 `<a:rPr>` ordering + PowerPoint/Ghostscript vector cropping.
+  - **Live multi-API baseline citation upgrades, `\FloatBarrier` float locking & contact-sheet `\flushbottom` QA**: live-verifies all added baselines/benchmarks/backbones via Crossref/DBLP/OpenAlex and upgrades stale arXiv preprints to formal proceedings; locks multi-figure subsections with `\FloatBarrier`; renders multi-page contact sheets to expose and eliminate hidden `\flushbottom` mid-page stretched whitespace gaps via subtle figure-width & paragraph balancing, followed by `<4-char` short-tail sweeping and Overleaf Pull-Before-Push sync.
+- Registered Stage 10 (`thesis-experiment-writing`) and upgraded version to **v0.7.0** across `README.md`, `README_EN.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `skills/using-cs-thesis/SKILL.md`, `scripts/check_skill_integrity.py`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.6.0] - 2026-12-13
 
 ### Added
