@@ -5,20 +5,33 @@
 严禁把原论文里字号参差、纯英文、不同配色的 `matplotlib` 导出 PDF 直接拼进中文学位论文。标准做法是**直接读取原绘图脚本中的真实数据数组**，按以下统一配置重新生成 300 DPI 纯矢量 PDF：
 
 ```python
+import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 
+SONGTI_PATH = "/System/Library/Fonts/Supplemental/Songti.ttc"
+if os.path.exists(SONGTI_PATH):
+    font_manager.fontManager.addfont(SONGTI_PATH)
+
 plt.rcParams["pdf.fonttype"] = 42          # 嵌入 TrueType 矢量字体，拒绝 Type 3 锯齿
 plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["font.family"] = ["Times New Roman", "Songti SC"]  # 列表逐字形回退，杜绝中文缺字告警
 plt.rcParams["axes.unicode_minus"] = False # 正常渲染负号
 plt.rcParams["mathtext.fontset"] = "stix"  # 数学公式采用 STIX，与 Times New Roman 完美融合
-
-zh_reg  = font_manager.FontProperties(fname="/System/Library/Fonts/Supplemental/Songti.ttc")
-en_reg  = font_manager.FontProperties(family="Times New Roman")
-en_bold = font_manager.FontProperties(family="Times New Roman", weight="bold")
 ```
+
+> **⚠️ `matplotlib 3.7` 中文 + LaTeX 数学混排避坑**：切忌在同一标签字符串中同时写 `$...$` 与汉字（如 `r"$\lambda_1$ 取值"` 或 `r"反向 KL $D_{\mathrm{KL}}$"`），STIX mathtext 解析器会接管整串字符导致中文全部变成方框！正确做法：纯数学坐标轴只写 `r"$\lambda_1$"`，中英混排图例/纵轴写作纯文本 `"平均反向 KL 散度（nats）"` 或 `"教师模型（27B）"`，即可实现 **0 告警、0 缺字**。
+
+**原论文风格忠实复刻与可修改 Python 源码归档规范**：
+- 若用户要求“参考原论文 Figure X”，**严禁擅自改动原图视觉风格与布局骨架**（如开放去顶右框 `sns.despine()`、黑边分组柱、纹理消融柱 + 下方基线淡蓝填充、空心三角实虚线 + 朝内刻度），只做三件事：① 替换为最新实验数据并完整展示全部数据集（如 `2×4` 全矩阵，绝不偷懒只画一半）；② 修复原代码历史 Bug（如原脚本柱组偏移或图例顺序错位）；③ 统一中文字体与学术配色；
+- **独立代码目录镜像归档**：将全部绘图脚本按原论文子目录结构（如 `noise/`、`different_llms/`、`ablation/`、`parameter/`、`case_study/`）完整归档至独立代码文件夹，每个脚本同时保存 PDF 至本目录与论文 `figs/`，方便作者日后随时一键微调重出。
+
+**鲁棒性对比图“同骨架同色配对 + 基线去点虚线”黄金视觉法则**：
+- 当同一子图内同时绘制多个骨架模型的“本文抗噪曲线”与“无加权/均匀基线”时，切忌给基线乱配杂色且画满数据点（视觉极乱、无法逐骨架比对）：
+  - **同骨架共享同一高辨识色系**：例如骨架 A（钢蓝 `#2B6CB0`）、骨架 B（翡翠绿 `#2A8C6A`）、骨架 C（珊瑚红 `#D64541`）；
+  - **前景 vs 背景分层**：本文抗噪曲线用不透明实线 + 星标（`ls="-", marker="*", lw=2.2, alpha=0.98`）凸显衰减走势；对应均匀基线用**同色半透明无数据点虚线**（`ls="--", lw=1.7, alpha=0.45`，不加 `marker`）退居背景，既一眼看清抗噪趋势，又能逐骨架直观量出相对各自基线的领先幅度。
 
 **统一低饱和学术配色建议**：
 - 红/蓝/绿三指标柱状或折线主色：`#D95F59`（深标 `#A93226`）、`#4A89C7`（深标 `#1F5A96`）、`#43A074`（深标 `#1E6B47`）；
@@ -38,25 +51,32 @@ en_bold = font_manager.FontProperties(family="Times New Roman", weight="bold")
 
 ---
 
-## 三、定性案例 `.pptx` 原稿保护与高精汉化裁边流水线
+## 三、双视角定性案例设计 & 案例 `.pptx` 局部精准汉化流水线
 
-对于词云图、高维特征 t-SNE 演化图等由原论文 `.pptx` 排布的定性案例图：
-1. **绝不直接改原稿**：将原 `.pptx` 复制到独立工作目录（如 `case_zh/Case_study_*_zh.pptx`）；
-2. **原生 XML 定点汉化与 `<a:rPr>` 排序**：仅遍历目标英文标签（如 `Normal users → 正常用户`、`Defaulting users → 违约用户`、`User A → 用户 A`），将全文本写入首 run 并清理多余 run，按 ECMA-376 顺序重建 `<a:latin typeface="Times New Roman"/>`、`<a:ea typeface="Songti SC"/>`、`<a:cs typeface="Times New Roman"/>`，保留原位置、字号与粗细；
-3. **工具箱审计 + 原生裁边**：运行 `python3 scripts/method_pptx_toolkit.py audit --pptx <file>` 确认 `order_err=0` 与 0 媒体损坏；由 PowerPoint 导出原生 PDF 后用 Ghostscript `bbox` 无损裁边（`pad=5.0pt`），渲染 160 DPI PNG 逐像素确认中文字体与对齐零瑕疵。
+### 1. 双视角案例分析互补架构（诊断指标 `2×2` + 原论文语义演化可视化）
+当某章核心矛盾同时包含“多轮分布漂移抑制”与“语义演化追踪”两方面时，推荐围绕**同一典型演化样本**设计互补双图：
+- **图 A（定量漂移抑制诊断 `2×2`）**：在同一演化时间轴（如第 1～5 轮，浅杏色底纹高亮关键语义转折期）下同步对比教师模型、均匀基线与本文方法的 4 维互补指标——`(a) 词元生成熵`（直接呼应 `X.1` 难点动机图）、`(b) 轮次级反向 KL 散度`、`(c) 生成摘要与教师语义余弦相似度`、`(d) 下游目标预测概率`，并逐像素检查折线标注零压线；
+- **图 B（原论文多实体/语义演化 `.pptx` 局域汉化）**：完整保留原论文案例的真实语境连贯性。
+
+### 2. 案例 `.pptx` 原稿保护、精准局域汉化与 Keynote 无损导出备选
+对于带可编辑 `.pptx` 源文件的定性案例图：
+1. **绝不直接改原稿**：先将原 `.pptx` 复制到独立工作目录（如 `case_study/case_zh.pptx`）；
+2. **仅汉化结构性标题，保留实体与原文语境**：对包含大量英文真实实体名、原始评论与模型生成摘要的案例图，**切忌强行机翻节点内英文**，仅替换结构性标题（如 `Raw texts → 原始文本`、`LLM-generated texts → 模型生成时序摘要`、`Attention weights in the backbone/our model → 骨干模型/本文方法注意力权重`、`Prediction probability → 连边预测概率：`、`time → 时间轴`），必要时略微加宽或上移防贴箭头；按 ECMA-376 `<a:rPr>` 严格顺序写入 `Times New Roman`（`latin/cs`）+ `Songti SC`（`ea`）；
+3. **ZIP CRC / `rPr` 零错审计 + Keynote 无损导出兜底**：校验 ZIP 完整与 `rPr` 顺序 `0` 错误；若 macOS 上 Microsoft PowerPoint AppleScript 触发沙箱权限错误（`-9074`）或超时，直接调用 **Keynote** 原生无损导出矢量 PDF（`export doc to dstFile as PDF`），再用 Ghostscript `bbox` 测量精确外框并无损裁边（`pad=6.0pt`，注意使用 `-sOutputFile=<dst>` 而非 `-o` 以兼容 Ghostscript 10.x），渲染 160 DPI PNG 逐像素验收。
 
 ---
 
-## 四、`\FloatBarrier` 锁图与全景拼图消除 `\flushbottom` 隐蔽留白
+## 四、`\FloatBarrier` 锁图、精准填平分页底部留白与 Overleaf 全页深度扫描
 
 ### 1. 用 `\FloatBarrier` 防止多图小节跨节漂移
-当案例分析（如 `X.3.9`）包含两张连续宽图时，若后文紧跟无图的在线评估（`X.3.10`）与本章小结（`X.4`），LaTeX 默认常会把第二张案例图推到 `X.3.10` 甚至 `X.4` 的页顶。在 `\subsection{真实工业动态环境在线评估}` 之前显式放置 `\FloatBarrier`（需导言区加载 `\usepackage{placeins}`），即可干净锁定两张案例图完整落在案例分析节内。
+当案例分析（或主实验/参数分析）包含宽表或连续多张宽图时，在下一小节或 `X.4 本章小结` 前显式插入 `\FloatBarrier`（需导言区加载 `\usepackage{placeins}`），严格锁定图表落在所属小节内而不漂移跨节。
 
-### 2. 全景拼图专治 `\flushbottom` 弹性大白带
-- **为何纯文本层坐标检查会漏报？** 许多高校博士论文模板默认开启 `\flushbottom`（强制每页最后一行对齐版心底边）。当某页底部放不下下一个 `\subsubsection` 标题而被推至下一页时，LaTeX 会把多出来的 2～4 行垂直空白弹性拉伸塞进该页的 `\subsection` / `\subsubsection` 标题与图表间距中——此时文本层底行坐标依然是 `0.894`，看起来像“满页”，但打开 PDF 肉眼一看页中赫然出现一条难看大白带！
-- **标准视觉质检动作（必做）**：
-  1. 用 Ghostscript 导出 `X.3`～`X.4` 全部连续页面（110 DPI PNG），再用 Pillow 拼成 `2×2` 或 `3×2` 全景拼图一次性目视审阅每页垂直间距密度；
-  2. 一旦发现某页出现异常拉伸空白带（且下一页恰以小标题或连续双图起头），按以下顺序微调，直至间距匀称饱满：
-     - **先调图宽**：将该页顶部的矢量图宽度由 `0.92–0.96\linewidth` 适度放宽至 `1\linewidth`（增加约 0.5–1 行物理高度），并可为单行偏短的图注补 1 句直击要害的机理总结；
-     - **再精微补写正文**：在同页对应段落自然补充 1～2 句有实质分析价值的解释（约 1.5–2 行），精准吃掉被拉散的弹性白带，同时复查下一页拼图确认未引发任何多余溢出或新短尾行。
-- **最后一遍 Overleaf 文本层扫描**：确认 `X.3`～`X.4` 全部页面 **0 Error、0 `[?]` 缺失引用、0 `<4 字` 句末短尾及页首冒号寡行**，完成本地与 Overleaf 双端同步。
+### 2. 全景拼图专治两类隐蔽版面留白
+- **类型一：`\flushbottom` 中段弹性白带**：纯文本层坐标检查容易被 `\flushbottom` 欺骗（底行看似齐平，实则中间标题上下被拉出 2～3 行白带）。通过 Ghostscript + PIL 生成 `2×2` 全景拼图逐页目视巡检即可一眼暴露；
+- **类型二：大图前的 `\FloatBarrier` 底部留白**：当某页下半部分因下一页大图放不下被推走而空出 10%～15%（约 4～6 行）高度时，按两步精准填满：
+  1. 将本页顶图宽度微调至 `1\linewidth`（增加约 0.5～0.8 行高度并提升清晰度）；
+  2. 在本页末尾自然补充一段有实质机理深度的收束分析（如双案例级联影响剖析），编译出拼图实测微调 3～5 字，直至正文底线精准落至版心 `88%–90%` 且**不溢出哪怕 1 个字到下一页**。
+
+### 3. Overleaf 虚拟滚动防漏扫 + 增量同步保编辑
+- **Overleaf PDF.js 文本层防漏扫（必加 `waitForFunction`）**：Overleaf 的 PDF 预览采用虚拟懒加载，快速滚页时未挂载页面会返回 `0` 行导致短尾行漏报！扫描脚本必须逐页居中滚动并 `waitForFunction(() => tl.querySelectorAll('span').length > 5)` 等待真正渲染完成后再提取视觉行，全量清零 $\le 7$ 字僵尸行；
+- **增量同步 + 监听新编译产物**：局部精修优先通过编辑器增量替换（100% 保留作者在线随手微调的表题或首句），并在点击 `Recompile` 前记录旧 `a[href*="output.pdf"]` 链接，循环等待新编译链接出现且加载结束再做验收，最后把作者线上改动拉回本地保持双端字节级一致。

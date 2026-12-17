@@ -10,6 +10,7 @@
 | **原绘图脚本笔误清洗** | 直接照搬原代码里的变体名（如把适配器 `MTA` 误拼成 `MTF`，或用 `NTP` 与正文 `NTeP` 符号不符） | 逐一核对正文公式下标与模块简称，统一修正为与 `X.2` 逐字对齐的变体记号（如 `w/o NTeP`、`w/ MTA${}_{\mathrm{MLP}}$`） |
 | **真实企业/平台全面脱敏** | 正文或在线评估中出现真实公司/产品品牌名，且缺乏数据合规声明 | 统一脱敏为“某业务平台 / 该支付平台”，在首次引入处配标准隐私合规脚注（规范脱敏抽样、移除全部个人身份标识、隔离服务器合规运行）；成稿后全目录 `grep` 品牌关键词确认 0 命中 |
 | **公开基准中性表述** | 引入开源模拟/生成基准时在导语、表题、表头、正文和小结里反复强调“公开合成数据集” | 全章统一称作**公开数据集**（周期列写 `全周期`），既保持事实准确又避免无端削弱盲审信任感 |
+| **不可复现数据果断删节并反向清 `X.2`** | 原小论文中的私有工业数据集已无法获取新数据，删掉了 `X.3.x` 对应小节，却在 `X.2.1` 任务定义和 `X.2.5` 损失函数末尾残留“及工业节点分类任务” | 凡因数据不可复现删去原论文子任务并收紧 `X.3.3` 为简洁的 **`效果评估`** 时，必须反向 `grep` 并清理 `X.2.1` / `X.2.5` 对应残留句，同步刷新 `毕业论文框架.md` |
 | **小节标题与顺序同步** | 精简未实测维度（如改为“词元开销评估”）或将关联实验归组调序（如“零样本增益 → 不同基座适配 → 模块消融 → 参数敏感性”），却忘了改节首导语和大纲 | 一处调序/改名，三处同步：`chapters/0X-xxx.tex` 小节、`X.3` 节首导语、`毕业论文框架.md` |
 | **在线评估克制呈现** | 为受保密政策限制的在线评估强行塞入一张装饰性业务 App 界面图 | 参照优秀博士论文范式，纯以凝练客观文字交代新增样本规模、真实正样本率及相对强基线的相对百分比提升，专业克制 |
 
@@ -41,13 +42,18 @@
   \midrule
   ```
 
-### 暗坑 3：`\texttt` 嵌套数学下标 & 窄列 1～2 字折行
-- **报错/丑折现象**：写 `\texttt{w/ MTA$_{\mathrm{MLP}}$}` 易触发字体/数学模式嵌套异常；统计表列宽分配过紧会使 `在线测试` 折成 `在线测 / 试`、`Hunyuan-7B` 折成 `Hunyuan- / 7B`；
-- **标准解法**：等宽下标写作 `\texttt{w/ MTA}${}_{\mathrm{MLP}}$`（用空基底 `{}` 承接下标）；每次编译后务必检查所有表格渲染文本层，针对性微调 `m{...cm}` 列宽直至全表行行利落单行。
+### 暗坑 3：`\texttt` 嵌套数学下标、窄列微折与粗黑隔线泛滥
+- **报错/丑折现象**：写 `\texttt{w/ MTA$_{\mathrm{MLP}}$}` 易触发字体/数学模式嵌套异常；固定列宽 `m{2.6cm}` 分配过紧会使超参表里出现单字折行（如 `率`/`度`/`数` 折到下一行）；分组主实验表里堆砌过多粗黑 `\midrule` 与竖线 `|` 会显得拥挤生硬；
+- **标准解法**：
+  1. 等宽下标写作 `\texttt{w/ MTA}${}_{\mathrm{MLP}}$`（用空基底 `{}` 承接下标）；
+  2. 4 列成对超参数表优先使用 **`@{ }cc|cc@{ }` 自适应列宽**配合 `\resizebox{\textwidth}{!}`，天然消灭所有单元格单字折行；
+  3. 分组主实验表去掉首列右侧粗黑竖线，以极细淡灰隔线分隔设置块与分组块（`!{\color{black!22}\vrule width 0.4pt}` 与 `\arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}`），通透雅致。
 
 ---
 
-## 三、四数据集统一横置主实验表（`sidewaystable`）标准模板
+## 三、两类出版级主实验表标准模板
+
+### 模板 A：四数据集统一横置主实验表（`sidewaystable`，14 列）
 
 将 3 个真实业务集与 1 个公开数据集（共 14 列）合并为一张横置整页表，13 个方法只出现一次，横向通览对比极具说服力：
 
@@ -81,6 +87,50 @@
   \end{tabular}
   }
 \end{sidewaystable}
+```
+
+### 模板 B：多骨架分组递进主实验表（竖置单页，精致细淡灰线 + 差异化对齐 + 本文结果全标粗）
+
+适用于“上方独立基线 + 下方多类骨架模型（每类含原始骨干 + 淡蓝底纹多级递进变体 + 本文完整方法）”的主实验结构，彻底解决黑线过多、对齐不协调与下划线杂乱问题：
+
+```latex
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption[本文方法与对比基线及不同策略优化变体的效果评估（\%）]{本文方法与对比基线及不同策略优化变体在四个公开数据集上的传导式与归纳式效果评估（均值 $\pm$ 标准差，\%）：淡蓝底纹区域展示不同骨架模型分别结合多轮推理（\texttt{+ Reasoning}）、离线监督微调（\texttt{+ SFT}）、均匀在线蒸馏（\texttt{+ OPD}）及本章完整方法（\texttt{+ Ours}）后的性能对比。}
+  \label{tab:exp-grouped-main}
+  \setlength{\aboverulesep}{0pt}
+  \setlength{\belowrulesep}{0pt}
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{3.0pt}
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{@{}lcccc!{\color{black!22}\vrule width 0.4pt}cccc@{}}
+    \toprule
+    \rowcolor{tblBlue!85}
+    & \multicolumn{4}{c!{\color{black!22}\vrule width 0.4pt}}{\textbf{传导式设置（Transductive）}} & \multicolumn{4}{c}{\textbf{归纳式设置（Inductive）}} \\
+    \arrayrulecolor{black!22}\cmidrule(lr){2-5}\cmidrule(lr){6-9}\arrayrulecolor{black}
+    \rowcolor{tblBlue!85}
+    \multicolumn{1}{c}{\multirow{-2}{*}{\textbf{对比方法}}} & \textbf{DS-1} & \textbf{DS-2} & \textbf{DS-3} & \textbf{DS-4} & \textbf{DS-1} & \textbf{DS-2} & \textbf{DS-3} & \textbf{DS-4} \\
+    \midrule
+    % 上方独立基线方法名统一居中（\multicolumn{1}{c}）
+    \multicolumn{1}{c}{Baseline-1\cite{ref1}} & 66.69$\pm$2.00 & 48.81$\pm$1.10 & 71.47$\pm$4.00 & 56.72$\pm$0.70 & 53.41$\pm$2.50 & 37.90$\pm$2.40 & 57.75$\pm$7.10 & 55.21$\pm$1.00 \\
+    \arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}
+    \multicolumn{1}{c}{$\mathrm{LLM}_{\mathrm{zero}}$\cite{ref2}} & 24.18 & 7.99 & 33.68 & 30.30 & 17.73 & 10.08 & 32.26 & 38.21 \\
+    \arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}
+    % 下方骨架模型块保持左对齐 + \quad 缩进层次，两阶淡蓝底纹，本文结果全标粗、不加杂乱下划线
+    Backbone-A\cite{ref3} & 66.06$\pm$0.10 & 56.73$\pm$0.04 & 85.81$\pm$0.20 & 63.13$\pm$0.50 & 47.80$\pm$0.80 & 42.01$\pm$0.50 & 74.10$\pm$0.20 & 60.96$\pm$0.20 \\
+    \rowcolor{tblBlue!25}
+    \quad + Reasoning & 73.44$\pm$0.22 & 62.17$\pm$0.71 & 88.36$\pm$0.33 & 69.45$\pm$0.67 & 56.11$\pm$0.07 & 47.62$\pm$0.38 & 79.27$\pm$1.20 & 67.61$\pm$1.87 \\
+    \rowcolor{tblBlue!25}
+    \quad + SFT & 82.27$\pm$0.89 & 69.30$\pm$0.69 & 90.99$\pm$0.95 & 78.09$\pm$0.67 & 66.48$\pm$0.99 & 54.80$\pm$1.14 & 84.45$\pm$0.41 & 76.68$\pm$1.96 \\
+    \rowcolor{tblBlue!25}
+    \quad + OPD & 84.00$\pm$0.54 & 71.45$\pm$1.05 & 92.00$\pm$0.42 & 81.36$\pm$0.75 & 68.54$\pm$0.97 & 57.04$\pm$0.46 & 85.67$\pm$0.90 & 80.14$\pm$2.07 \\
+    \rowcolor{tblBlue!55}
+    \quad \textbf{+ Ours（本文）} & \textbf{89.62$\pm$1.03} & \textbf{76.88$\pm$0.75} & \textbf{93.02$\pm$0.67} & \textbf{87.19$\pm$1.07} & \textbf{74.32$\pm$0.59} & \textbf{62.22$\pm$0.99} & \textbf{89.67$\pm$0.63} & \textbf{86.53$\pm$1.11} \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
 ```
 
 ---

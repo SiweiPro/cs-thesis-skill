@@ -1,104 +1,109 @@
 ---
 name: thesis-experiment-writing
-description: Use when drafting, adapting from published papers, or polishing the performance evaluation and chapter summary sections (X.3 性能验证 and X.4 本章小结) of a Computer Science Master's or PhD thesis — covers cross-section terminology lock with X.2, corporate/platform anonymization & neutral public-dataset framing, exemplary doctoral dataset/baseline/setting templates, coherent subsection sequencing, unified multi-dataset landscape sidewaystable (fixing colortbl+multirow header masking and ulem math-underline crashes), Songti+Times New Roman vector chart re-plotting with zero text collision, Case Study PPTX localization, live multi-API baseline citation upgrades, contact-sheet visual QA for flushbottom whitespace gaps, <4-char short-tail sweeping, and Overleaf pull-before-push sync.
+description: Use when drafting, adapting from published papers, or polishing the performance evaluation and chapter summary sections (X.3 性能验证 and X.4 本章小结) of a Computer Science Master's or PhD thesis — covers cross-section terminology lock & unreproducible-task pruning with X.2, corporate/platform anonymization & neutral public-dataset framing, unified multi-dataset landscape sidewaystable AND clean grouped-backbone progression tables (thin gray midrule[0.35pt], centered standalone baselines, bold-only ours, fixing colortbl+multirow header masking and ulem crashes), faithful source-style Songti+Times New Roman vector chart re-plotting (probe-paired colors with markerless dashed baselines, matplotlib 3.7 CJK fallback, standalone modifiable Python archive), dual-view Case Study (2x2 drift diagnostics + selective-header PPTX localization with Keynote PDF export), zero-line-growth conclusion captions, 4-dimension prose refinement (eliminating jargon like '探针', blogisms, AI combinatoric counts, and over-compressed mechanism prose), live multi-API citation upgrades, contact-sheet whitespace filling, full-page waitForFunction zombie-line (<=7-char) sweeping, and incremental Overleaf Pull-Before-Push sync.
 ---
 
-# 核心方法章实验评估与小结（`X.3 性能验证` 与 `X.4 本章小结`）撰写、重绘与出版级打磨 (`thesis-experiment-writing`)
+# 核心方法章实验评估与小结（`X.3 性能验证` 与 `X.4 本章小结`）全链路撰写、重绘与精调指南 (`thesis-experiment-writing`)
 
-面向计算机硕士/博士学位论文**各核心方法章的 `X.3 性能验证` 与 `X.4 本章小结`**全流程撰写、多数据集统一制表、实验矢量图高精汉化重绘、真实基线文献升级以及出版级 LaTeX/Overleaf 版面调优指南。
+面向计算机硕士/博士学位论文**各核心方法章的 `X.3 性能验证` 与 `X.4 本章小结`**全流程撰写、原论文图表风格复刻重绘、独立可修改绘图代码归档、多轮文字去 AI 味精调以及出版级 LaTeX/Overleaf 版面调优指南。
 
-把已发表顶会论文的 Experiments 与 Conclusion 改写为中文计算机硕博学位论文的 `X.3` 与 `X.4`，最容易在盲审与排版环节翻车的十大硬伤包括：
-1. **与 `X.2` 去冗余口径穿帮、脚本笔误照搬**：`X.2` 已剥离原小论文的前置辅助模块，结果 `X.3.2 实施细节` 或 `X.3.x 不同基座适配性` 里却又冒出旧辅助模型，或把原绘图脚本里的缩写笔误（如消融变体名与正文公式下标不一致）原封不动带进学位论文；
-2. **敏感实名未脱敏、公开数据集措辞自降可信度**：保留真实企业或商业支付平台实名，缺乏学术隐私合规脚注；在引入开源模拟/生成基准验证可复现性时反复强调“合成数据集”，无端招致盲审专家质疑实验真实性；
-3. **主实验与泛化实验拆表冗余**：把私有业务集与公开基准集拆成两张结构完全相同的长表，12～15 个对比方法重复出现两遍、浪费两页版面且难以横向通览；
-4. **LaTeX 复杂表格三大隐蔽编译/视觉暗坑**：在 `\usepackage[normalem]{ulem}` 下对含 `$...$` 数学符号的数值使用 `\ul{...}` 触发 `Missing { inserted` 报错；在两行着色表头（`\rowcolor`）首行写 `\multirow{2}` 导致第二行底纹直接**覆盖抹掉表头文字**；把数学下标直接塞进 `\texttt{...}` 或列宽过窄导致单元格出现 `在线测 试`、`模型- 7B` 等丑陋折字；
-5. **生硬照搬英文绘图 PDF 导致全章视觉割裂与文字压线**：直接插入原论文 `matplotlib` 英文导出图（字体不统一、标签全英文、参考线数值被横线穿字、双 `y` 轴曲线与标注相互遮挡）；或为在线评估硬画花哨的应用场景示意图喧宾夺主；
-6. **实验子节顺序割裂、改题忘同步目录**：把测试同一组 5 个基座模型的“零样本判别分析”与“不同基座适配性分析”中间硬插进消融和参数实验，破坏阅读连贯性；或根据实际实测范围收紧小节标题（如删去未实测的“推理效率”）后忘同步节首导语与总大纲文档；
-7. **盲抄旧小论文 `.bib` 带入过期预印本**：直接复制原论文 `sample-base.bib` 中的基线与模型引用，把早已录用顶会/顶刊的工作（如 ICLR/NeurIPS/AAAI/KDD）仍写成 `arXiv preprint` 或漏标卷期页码；
-8. **多图小节未加浮动屏障导致跨节漂移**：案例分析连放两张可视化图却未在下一节前加 `\FloatBarrier`，致使第二张案例图漂移到在线评估甚至本章小结之后；
-9. **`\flushbottom` 隐蔽中段留白盲区**：仅靠检查文本层末行纵坐标看似“满页”，实则因页底 `\subsubsection` 标题被推至下一页，LaTeX `\flushbottom` 把 3 行空白弹性拉散在页中小标题上下，显得版面松垮难看；
-10. **章末小结流于流水账、Overleaf 覆盖手动润色**：`X.4 本章小结` 照搬摘要或仅复述指标数字，缺少向下一章递进阶梯的自然过渡；或编辑前未 Pull-Before-Push 冲掉作者在 Overleaf 上的脱敏与精修改动。
+把已发表顶会论文的 Experiments 与 Conclusion 改写为中文计算机硕博学位论文的 `X.3` 与 `X.4`，最容易在盲审与排版环节翻车的十二大硬伤包括：
+1. **与 `X.2` 去冗余/删任务口径穿帮、脚本笔误照搬**：`X.2` 已剥离旧前置模块，或因私有数据不可复现已删去某子任务，结果 `X.2.1`/`X.2.5`/`X.3.2` 中仍残留旧任务或旧辅助模型，或照搬绘图脚本里的旧缩写笔误；
+2. **敏感实名未脱敏、公开数据集措辞自降可信度**：保留真实企业或商业平台实名且缺隐私合规脚注；引入开源公开数据集验证可复现性时反复强调“合成数据集”，无端招致盲审质疑；
+3. **主实验表黑线泛滥、对齐失衡与三大 LaTeX 暗坑**：分组主实验表堆砌过多粗黑 `\midrule` 与竖线、全表乱加下划线与底纹；或踩中 `ulem` `\ul{...}` 包裹数学值报错、`colortbl` 着色表头 `\multirow{2}` 吞字、固定列宽导致单字折行；
+4. **擅改原论文图风格、图色混杂且不归档可改代码**：不按原图风格复刻或偷懒只画一半数据集；鲁棒性对比图把同一骨架的本文曲线与均匀基线拆成不同颜色并在基线上画满点，既看不清趋势又难逐骨架对比；绘图脚本随手丢在临时目录让作者日后无法修改；
+5. **案例分析单薄或把英文节点文本硬机翻**：只有单一案例视角缺少量化漂移证据；或将原论文 `.pptx` 案例图中的英文实体名与真实评论全部生硬机翻破坏原语境；PowerPoint AppleScript 沙箱报错导致导出卡死；
+6. **文字充斥生造黑话、公众号口语与 AI 机械报数腔**：把通用动态图骨干生硬称作“探针 / `Probe`”（连坐标轴都没放过）；写出“拿下 X 项最优 / 双双登顶 / 全面刷新”等公众号浮夸词；每节反复报“共计 24 组配置 / 跨全部 24 组 / 单调上升阶梯”等典型 AI 套话；
+7. **反过度压缩：为省字数把公式抗噪机理解释压成电报黑话**：写出“单位权重 1 保底避免梯度归零”这类晦涩短语，审稿人一眼看不懂因果；
+8. **图注缺少结论概括、或补写后把整页正文顶乱**：案例图注只罗列画了什么却不点明核心结论；或补写后撑出新行把已排齐的页面顶散；
+9. **实验子节顺序割裂、改题忘同步目录**：未将同组模型实验相邻归组，或收紧小节标题后忘同步节首导语与总大纲文档；
+10. **盲抄旧小论文 `.bib` 带入过期预印本**：把早已录用顶会/顶刊的基线仍写成旧 arXiv 预印本或缺失页码；
+11. **`\FloatBarrier` 底部留白与 `\flushbottom` 弹性白带未填平**：页底因大图被推至下一页空出 10%～15% 白带，或被 `\flushbottom` 拉散在页中小标题上下；
+12. **虚拟滚动漏扫“僵尸行”与 Overleaf 覆盖作者线上微调**：未等待 PDF.js 每页文本层加载完导致大量 1～7 字“僵尸行”漏网，或整文件上传覆盖冲掉作者在 Overleaf 上刚手动精修的表题与句式。
 
-本技能针对上述十大硬伤沉淀了八条实战铁律与 6 步标准工作流。
-
----
-
-## 一、八条实战铁律（绝不妥协）
-
-### 铁律 1：全章口径零穿帮、全面脱敏与“公开数据集”中性表述
-- **与 `X.2` 严格口径锁死**：通篇统一使用学位论文定稿单一方法名（`\oursX{}`），绝不残留原小论文第二昵称；若 `X.2` 已剥离前置辅助模块，则 `X.3` 全节（实施细节、消融变体、基座适配图与正文）一律**零提及旧辅助模块**，并同步修正原绘图脚本中的记号笔误，使其与 `X.2` 公式下标 100% 一致；
-- **真实企业/平台全面脱敏 + 合规脚注**：凡涉及真实工业生产数据，须在首次提及处配正式隐私与合规脚注（说明脱敏抽样、移除个人身份标识、隔离服务器合规实验），且全章（含 `X.3.1` 数据集、`X.3.10` 在线评估与表注）统一脱敏为“某/该业务平台”，**完成后全局 `grep` 核验真实企业/产品品牌名 0 命中**；
-- **公开基准统一中性命名**：引入开源公开数据集验证跨场景泛化能力时，全章（节首导语、数据集描述、统计表周期列/表题、主实验表表头、效果剖析与本章小结）统一称作**公开数据集**，绝不反复贴上“合成”标签；
-- **改题必联动三处**：凡按实测内容精简或调整子节标题/顺序（例如精简未测维度、或将关联度高的“不同基座适配性”紧接“零样本增益分析”排布），必须同步更新 **`.tex` 小节、`X.3` 节首导语以及 `毕业论文框架.md`**。
-
-### 铁律 2：对标优秀博士论文的 `X.3.1` / `X.3.2` 规范骨架与在线评估克制写法
-- **`X.3.1 数据集和对比算法`**（详见 `references/exp-structure-and-tables.md`）：
-  - `\subsubsection{数据集描述}`：合规脚注 + 1 张单行紧凑统计表（`表 X-2`）+ 按用途编号 `(1)...(k)` 分述微调集、离线集、在线集与公开集，重点交代**按时间先后严格切分**及**零主体重叠防数据泄漏**；
-  - `\subsubsection{对比基线方法}`：先用 1 句高度概括大类与数量（切忌在导语里把 12 个基线名加引用全罗列一遍引发 `Overfull \hbox`！），再用 `\begin{itemize}` 逐条简述各基线机理并配实查文献；
-- **`X.3.2 实验设置`**：`\subsubsection{评估指标}` 给出领域关键指标的显式数学公式（如 `Recall@K`、`KS`）并解释其在类别极度不均衡业务下的判别意义；`\subsubsection{实施细节}` 用 4 列成对紧凑表（`表 X-3`）汇总全部默认超参数，并交代硬件环境、重复实验次数（均值 $\pm$ 标准差）与最优验证集检查点选择规则；
-- **克制的在线评估与两段式 `X.4 本章小结`**：工业在线评估如受安全合规限制，直接以精炼客观文字汇报相对强在线基线的百分比提升即可（无需强画花哨 App 业务流程图）；`X.4 本章小结` 固定采用**两段式**——第 1 段凝练“两大难点 + 两大核心机制 + 离线/公开/在线综合实验结论”，第 2 段以 1 句自然过渡引出下一章在递进阶梯上的新挑战。
-
-### 铁律 3：多数据集主实验合二为一（横置 `sidewaystable`）与三大表格暗坑免疫
-- **主实验 + 公开泛化集合表优先**：当 3 个主数据集与 1 个公开泛化集共享同一套对比方法与指标（总列数约 12～15 列）时，优先采用横置整页 **`\begin{sidewaystable}`** 配 `\resizebox{\textwidth}{!}` 合并为**一张统一主实验表（`表 X-4`）**，所有基线只出现一次，保留完整 `均值 ± 标准差`、柔色底纹加粗最优（`\cellcolor{tblWarm}\textbf{...}`）、下划线次优以及底部红字“相对最强基线绝对提升”汇总行；
-- **严防三类高频 LaTeX 表格暗坑**（完整代码见 `references/exp-structure-and-tables.md`）：
-  1. **严禁对含数学模式的数值用 `ulem` 的 `\ul{...}`**：改用标准 `\underline{16.33$\pm$0.94}`，杜绝 `Missing { inserted` 报错；
-  2. **着色多行表头必用 `\multirow{-2}` 放第二行**：当表头两行均带 `\rowcolor{tblBlue!85}` 时，首行对应列留空、第二行写 `\multirow{-2}{*}{\textbf{列标题}}`，彻底杜绝底纹吞字；
-  3. **规范 `\texttt` 下标与列宽防微折**：带下标的等宽变体名一律写 `\texttt{w/ MTA}${}_{\mathrm{MLP}}$`；根据渲染结果放宽窄列确保表内全行无 1～2 字丑陋折行。
-
-### 铁律 4：原始真实数据驱动的中文衬线矢量图重绘（零重叠逐像素验收）
-- **真数据重绘、绝不直插粗糙英文图**：直接从原实验绘图脚本读取真实数值数组，统一用 `pdf.fonttype = 42`、`mathtext.fontset = "stix"`、`Songti SC`（中文）+ `Times New Roman`（英文与数字）及低饱和协调学术色板重绘为 300 DPI 纯矢量 PDF，共享图例统一置顶居中避免遮挡数据区；
-- **四类多子图文字防碰撞硬规矩**（详见 `references/vector-charts-and-page-qa.md`）：
-  1. **气泡面积刻度图例**：预留图例标题与最大气泡之间的垂直安全距，避免文字压边；
-  2. **带参考线的消融柱状图**：参考线数值统一置于右侧专用留白区并配纯白底框（`bbox=dict(facecolor="white", edgecolor="none")`）防止横线穿字；当柱顶紧贴顶部实线时将柱顶数值内嵌进柱体上端并加白底框；
-  3. **双 `y` 轴折线图**：刻意拉错左右两轴 `ylim` 映射区间，确保两条折线及上下标注完全错开零重叠；
-  4. **双 `y` 轴分组柱状图参考线**：将左轴基线标签置左上方（`ha="left"`）、右轴基线标签置右下方（`ha="right"`）并加白底框，彻底消除双线标签相撞；
-- 每张图生成后均须渲染 ≥160 DPI PNG 逐像素目视验收，发现任何轻微压线立刻重调至零瑕疵。
-
-### 铁律 5：案例可视化 `.pptx` 原稿保护与高精矢量汉化流水线
-- 涉及词云、降维轨迹等带可编辑 `.pptx` 源文件的定性案例图时，**先复制到独立工作副本（绝不动原稿）**；
-- 仅替换图中英文标注（如 `Normal users → 正常用户`、`Defaulting users → 违约用户`、`User A → 用户 A`），按 ECMA-376 `<a:rPr>` 严格顺序写入 `Times New Roman`（`latin/cs`）+ `Songti SC`（`ea`），经 `method_pptx_toolkit.py audit` 校验 0 错，再由 **PowerPoint 导出原生 PDF → Ghostscript `bbox` 无损裁边 → 160 DPI PNG 验收**。
-
-### 铁律 6：新增基线与基座文献 100% 在线实查与顶会升级
-- 切忌直接复制原小论文 `.bib` 中的旧条目！对 `X.3` 新引入的对比基线、公开基准、降维算法及大语言模型基座，逐条经 **Crossref / DBLP / OpenAlex / 官方论文页** 核实最新状态：
-  - 将已正式发表的旧预印本（如 arXiv 版 `iTransformer`、`Vicuna`）升级为正式会议/期刊条目（ICLR / NeurIPS / AAAI / KDD / IEEE / JMLR）；
-  - 核对完整作者列表、卷号、期号与起止页码后再追加写入 `main.bib`，编译确认 **0 `[?]` 缺失引用**。
-
-### 铁律 7：`\FloatBarrier` 防跨节漂移与整页拼图攻克 `\flushbottom` 隐蔽留白
-- **多图小节设浮动屏障**：在包含连续多张案例/实验图的子节末尾（如 `X.3.9` 与 `X.3.10` 之间）插入 `\FloatBarrier`，锁定插图严格落于所属小节而不漂移至后文或本章小结；
-- **必做多页拼图视觉质检，专治 `\flushbottom` 中段拉稀空白**：
-  - 仅检查文本层末尾纵坐标容易被 LaTeX `\flushbottom` 欺骗（底行看似齐平，实则中间标题上下被硬拉开 2～3 行难看白带）；
-  - 将 `X.3`～`X.4` 全部页面通过 Ghostscript + PIL 拼成 `2×2` 或 `3×2` 全景预览图逐页巡检：若某页因下一个 `\subsubsection` 被推至下一页而出现弹性大白带，**微调该页顶图宽度（如 `0.96\linewidth → 1\linewidth`）并精准充实图注或正文 2～3 行实质内容**，填满留白且确认不引发后续页连锁错页。
-
-### 铁律 8：Overleaf Pull-Before-Push、`<4 字` 短尾清零与双端 100% 一致
-- **每次修改前必拉取 Overleaf 实时源码**：100% 保留作者在线进行的脱敏替换、表题精简或句式微调，合入本地后再上传覆盖；
-- **全章 PDF 文本层清零 `<4 字` 短尾与页首冒号寡行**：在 Overleaf（TeX Live 2022）编译验证 0 Error 后，遍历 `X.3`～`X.4` 全部页面扫描并清零句末 1～4 字短尾行及页首冒号寡行，同时运行本地 `tectonic` 编译复核，确保双端完全同步。
+本技能针对上述十二大硬伤沉淀了**十条实战铁律**与 **7 步闭环工作流**。
 
 ---
 
-## 二、标准 6 步工作流
+## 一、十条实战铁律（绝不妥协）
 
-### 第 1 步：实验资产盘点、口径对齐与结构规划
-读取定稿 `0X-xxx.tex`（重点核对 `X.2` 已剥离模块与公式符号）、原论文实验节与附录、实验绘图脚本源码及可编辑案例 `.pptx`，确定：① 哪些小节可顺序归组（如零样本 + 同组基座适配相邻）；② 哪些主实验与公开集表可合并为单张 `sidewaystable`；③ 需脱敏的企业实名与公开数据集口径；④ 需增补核验的新基线文献清单。
+### 铁律 1：全章口径零穿帮、不可复现任务果断删节与全面脱敏
+- **与 `X.2` 双向口径锁死**：通篇统一学位论文定稿单一方法名（`\oursX{}`），彻底清除 `X.2` 已剥离旧模块及脚本笔误；若因私有数据不可复现删去某子任务并将 `X.3.3` 收紧为简洁的 **`效果评估`**，必须同步反向清理 `X.2.1` 任务定义与 `X.2.5` 损失函数中的残留句，并联动更新 `X.3` 节首导语与 `毕业论文框架.md`；
+- **企业脱敏 + 公开基准中性化**：涉及真实工业数据时首次配隐私合规脚注并全篇脱敏为“某/该业务平台”（全局 `grep` 品牌名 0 命中）；开源公开基准全章统一称作**公开数据集**，绝不反复贴“合成”标签。
+
+### 铁律 2：对标优秀博士论文的 `X.3.1` / `X.3.2` 骨架与两段式 `X.4 本章小结`
+- **`X.3.1 数据集和对比算法`**（详见 `references/exp-structure-and-tables.md`）：合规脚注（如适用）+ 单行紧凑统计表（`表 X-2`）+ 强调按时间顺序严格切分防泄漏；对比基线先用 1 句概括大类与数量（防 `Overfull \hbox`），再用 `itemize` 逐条简述并配实查文献；
+- **`X.3.2 实验设置`**：显式给出关键指标公式（如 `Recall@K`、`KS`、`MRR`）与意义；4 列成对默认超参数表（`表 X-3`）优先采用 `@{ }cc|cc@{ }` 自适应列宽配合 `\resizebox{\textwidth}{!}`，彻底消除窄列单字折行；
+- **克制在线评估与两段式 `X.4`**：工业在线评估如受合规限制以客观文字汇报相对提升百分比即可；`X.4 本章小结` 固定两段式（第 1 段闭环凝练难点、机制与综合验证；第 2 段以 1 句自然过渡引出下一章在递进阶梯上的新挑战）。
+
+### 铁律 3：两类出版级主实验表（统一横置表 / 精致分组递进表）与三大表格暗坑免疫
+- **场景 A（主集 + 公开集 12～15 列合并）**：采用横置整页 `\begin{sidewaystable}` 合为一张统一主表，避免两张同构长表重复；
+- **场景 B（上方独立基线 + 下方多骨架分组递进表）**（完整代码见 `references/exp-structure-and-tables.md`）：
+  - **去粗黑线换雅致淡灰细线**：去掉首列黑竖线，改用极细淡灰列隔线（`!{\color{black!22}\vrule width 0.4pt}`）与柔灰分组横线（`\arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}`）；
+  - **差异化对齐 + 克制高亮**：上方独立基线名用 `\multicolumn{1}{c}{...}` 居中，下方骨架模型与 `\quad` 递进变体保持左对齐；采用两阶柔蓝底纹（`tblBlue!25` / `tblBlue!55`），**本文完整方法全行标粗、不加杂乱下划线**；
+- **三大 LaTeX 暗坑免疫**：带 `$\pm$` 数值次优一律用 `\underline{...}`（禁用 `ulem` 的 `\ul{...}`）；两行着色表头必用 `\multirow{-2}` 放第二行防吞字；等宽下标写作 `\texttt{w/ MTA}${}_{\mathrm{MLP}}$`。
+
+### 铁律 4：原论文风格忠实复刻、全量数据集呈现与可修改 Python 代码归档
+- **忠实原图风格 + 全量数据展示**：参考原论文 Figure 绘图时严格保持原始视觉骨架（开放坐标轴、黑边分组柱、纹理消融柱 + 下方基线阴影、空心三角参数曲线），替换为最新实验结果并完整展示全部数据集（如 `2×4` 全矩阵），同步修复原脚本中的柱组偏移或顺序错位 Bug；
+- **`matplotlib 3.7` 零缺字衬线配方**：`pdf.fonttype = 42`、`mathtext.fontset = "stix"`、`font.family = ["Times New Roman", "Songti SC"]`，且**严禁在同一标签字符串中混排 `$...$` 数学模式与中文**（防 STIX 引擎接管汉字报缺字）；
+- **独立可修改脚本归档**：按原论文子目录结构（`noise/`、`different_llms/`、`ablation/`、`parameter/`、`case_study/`）归档全部 Python 脚本至独立工程目录，双输出 PDF 至本目录与论文 `figs/`，便于作者后续随时微调。
+
+### 铁律 5：鲁棒性“同骨架同色配对 + 去点虚线”与四类多子图零碰撞验收
+- **鲁棒性多骨架对比黄金配色**（详见 `references/vector-charts-and-page-qa.md`）：同一骨架模型的“本文抗噪曲线”与“均匀基线”**必须共享同一色系**——本文曲线用不透明实线 + 星标（`alpha=0.98`）凸显衰减趋势，均匀基线用**同色半透明无点虚线**（`alpha=0.45`, 无 `marker`）退居背景，趋势与差距一目了然；
+- **四类多子图文字防碰撞 + 160 DPI 目视终验**：逐图排查气泡图例间距、消融参考线右侧白底框、双 `y` 轴 `ylim` 错开与双基线错位标注，每张图均须导出 ≥160 DPI PNG 逐像素确认零压线。
+
+### 铁律 6：双视角案例分析设计 & `.pptx` 局域精准汉化（Keynote 导出兜底）
+- **定量诊断 `2×2` + 原论文定性可视化双视角联动**：围绕同一典型样本，图 A 用 `2×2` 四维指标（如词元生成熵、反向 KL、摘要余弦相似度、下游预测概率，淡色底纹标示转折期）呼应 `X.1` 痛点，图 B 复刻原论文 `.pptx` 演化过程；
+- **原稿保护 + 仅汉化结构标题**：复制 `.pptx` 副本（绝不动原稿），**仅替换结构性标题（如原始文本、模型生成摘要、注意力权重、预测概率、时间轴），100% 完整保留节点与文本内英文**；严守 ECMA-376 `<a:rPr>` 顺序与 ZIP CRC 校验；若 macOS PowerPoint AppleScript 触发 `-9074` 沙箱报错，改用 **Keynote 原生导出 PDF** + Ghostscript `bbox`（`-sOutputFile=`）无损裁边。
+
+### 铁律 7：四维文字精修（去黑话、去公众号腔、去 AI 机械报数、讲人话）
+- **详见 `references/prose-polish-and-refinement.md`**：
+  1. **清零生造黑话**：把类似“探针 / `Probe`”等别扭词从正文、公式符号（`\texttt{Probe}_{\mathrm{Model}} \to \texttt{Model}`）及**图表坐标轴**同步清零，统一换为自然学术术语（如“动态图骨架模型”）；
+  2. **清零公众号浮夸词**：全面剔除“拿下 / 登顶 / 全面刷新 / 极具说服力 / 首要抓手 / 因果链条 / 滚雪球式 / 几乎无损复现”等网文感表达；
+  3. **清零 AI 机械组合报数与模板腔**：禁止反复机械报“共计 24 组 / 跨全部 24 组 / 8 组设置 / `A < B < C < D < E` 单调上升阶梯”，改为平实自然的学术概括；
+  4. **反过度压缩，把机理讲成人话**：禁止将抗噪/算法原理解释压成晦涩电报体，用“下界保底不被忽略 + 上界截断不被噪点带偏 + 均值归一化不扰乱训练步长”式完整因果白话讲清机理。
+
+### 铁律 8：新增基线文献 100% 在线实查与顶会升级
+- 对 `X.3` 新引入的全部对比基线、公开基准、编码器与大语言模型，逐条经 **Crossref / DBLP / OpenAlex / arXiv API** 核实最新状态，将旧预印本升级为正式顶会/顶刊记录，核对作者与页码后写入 `main.bib`，编译确认 **0 `[?]` 缺失引用**。
+
+### 铁律 9：`\FloatBarrier` 锁图、精准填平底部留白与案例图注“零增行结论句”
+- **多图小节用 `\FloatBarrier` 防跨节漂移**；通过 Ghostscript + PIL 整页拼图同时排查两类留白：① `\flushbottom` 中段弹性白带；② 大图前 `\FloatBarrier` 导致的页面底部 10%～15% 空白——将本页顶图调至 `1\linewidth` 并在本页末尾自然补充一段有深度的收束剖析（实测微调 3～5 字至版心 `88%–90%` 且绝不溢出至下一页）；
+- **案例图注补“一句话结论概括”且严格零增行**：利用图注末行右侧空位补上约 20～26 字核心结论句（“，可见……有效抑制了…… / 引导注意力及时聚焦至……”），兼顾读者速览与版面零波动。
+
+### 铁律 10：Overleaf `waitForFunction` 全量“僵尸行”清零与增量同步保编辑
+- **全页扫描清零 $\le 7$ 字“僵尸行”**：在 Overleaf 终版 PDF 预览中逐页居中滚动并**显式 `waitForFunction` 等待每页 `.textLayer` 渲染完毕**（杜绝虚拟滚动漏页！），全量扫描并收紧所有仅剩 1～7 字的段落末行、列表折行及页首冒号寡行；
+- **增量同步 + 监听新编译产物 + 双向对齐**：小幅精修优先采用编辑器增量替换（绝不冲掉作者在线微调的表题与措辞），编译前记录旧 `a[href*="output.pdf"]` 链接确保验收最新产物，完成后将作者线上微调回写本地，保证双端 100% 一致。
+
+---
+
+## 二、标准 7 步闭环工作流
+
+### 第 1 步：实验方案盘点、删节同步与口径锁死
+核对 `0X-xxx.tex`（`X.2` 公式与任务定义）、最新实验数据表、原论文图表与 `.pptx`，确认：① 是否需删去不可复现子任务并反向清 `X.2` 残留；② 默认学生/教师/骨干模型及全量数据集矩阵；③ 企业脱敏与公开数据集口径；④ 新增待核验文献清单。
 
 ### 第 2 步：多源在线核验并增补 `main.bib`
-通过 Crossref / DBLP / OpenAlex 实查全部新增基线、数据集与基座模型文献，将过期 arXiv 预印本升级为正式顶会/顶刊记录，统一格式化写入 `main.bib`（本地 + Overleaf 同步）。
+经 Crossref / DBLP / OpenAlex / arXiv API 实查并升级全部新增基线、数据集与基座模型文献，同步写入本地与 Overleaf `main.bib`。
 
-### 第 3 步：重绘中文矢量数据图 & 汉化案例 PPTX
-- 从原绘图脚本提取精确真实数值，以统一 `Songti SC + Times New Roman` + STIX 学术风格重绘全部实验矢量图（`chX_fig3_*.pdf`～），渲染 160 DPI PNG 逐像素排查并修清参考线穿字、双轴曲线压字等碰撞；
-- 复制并高精汉化案例 `.pptx`（保留原稿、严守 ECMA-376 `rPr` 顺序与 `audit` 0 错），经 PowerPoint + Ghostscript `bbox` 无损裁边导出矢量 PDF 并逐像素验收。
+### 第 3 步：原图风格矢量重绘、独立脚本归档与双视角案例制图
+- 按原论文子目录镜像归档全部 Python 绘图脚本至独立代码文件夹，用 `["Times New Roman", "Songti SC"]` + STIX 重绘全量数据矢量图（同骨架同色配对 + 去点虚线基线 + 0 混排告警），160 DPI PNG 逐像素验收；
+- 制作定量漂移诊断 `2×2` 图，并复制原案例 `.pptx` 仅汉化结构标题（保留实体内英文），经 Keynote/PowerPoint + Ghostscript `bbox` 无损裁边验收。
 
-### 第 4 步：撰写 `X.3` 与 `X.4` 正文并同步大纲
-先拉取 Overleaf 最新 `0X-xxx.tex`；参照优秀博士论文体例撰写 `X.3.1`～`X.3.k` 与两段式 `X.4 本章小结`（含隐私脚注、单行紧凑统计/超参表、合并横置 `sidewaystable` 主表、`\multirow{-2}` 着色表头与 `\underline` 数值次优、`\FloatBarrier` 锁图），同步更新 `毕业论文框架.md` 中改动过的小节标题与顺序。
+### 第 4 步：撰写 `X.3` 与 `X.4` 正文并打磨出版级表格
+先执行 Overleaf Pull-Before-Push；按优秀博士论文体例撰写 `X.3.1`～`X.3.k` 与两段式 `X.4`，配置紧凑单行超参表（`cc|cc`）、统一横表或精致淡灰细线分组主表（`tblBlue!25/55`、独立基线居中、本文全标粗、`\multirow{-2}` 与 `\underline` 排雷）、`\FloatBarrier` 锁图，并同步更新 `毕业论文框架.md`。
 
-### 第 5 步：本地编译、整页拼图质检与留白精调
-运行本地 `tectonic` 编译核验 0 Error、0 缺失引用、0 大 `Overfull \hbox`；渲染 `X.3`～`X.4` 全页拼图逐页检视：检查横表表头是否遮字、单元格有无丑折、案例图是否跨节漂移、是否存在 `\flushbottom` 弹性大白带，并针对性微调图宽与段落长度填平留白。
+### 第 5 步：四维文字精修与图注点睛
+通读 `X.3`～`X.4` 完成四轮文字打磨：① 全章与图表坐标轴清零生造黑话（如“探针”）；② 清零公众号词与浮夸修辞；③ 清零 AI 机械组合报数（“全部 24 组 / 单调阶梯”）；④ 展开过度压缩的机理短语讲透人话；为案例图注末行零增行补上“一句话结论概括”。
 
-### 第 6 步：Overleaf Pull-Before-Push 同步、脱敏复检与短尾清零
-全局 `grep` 复核真实企业/平台实名与不妥标签已彻底清零；批量上传全部新矢量 PDF、`main.bib` 与 `0X-xxx.tex` 至 Overleaf 触发 `Recompile`（0 Error、0 `[?]`），遍历 Overleaf PDF 文本层清零全部 `<4 字` 短尾行与页首冒号寡行，最终将定稿同步回本地。
+### 第 6 步：本地编译与整页拼图填平留白
+本地 `tectonic` 编译确认 0 Error、0 缺失引用、0 大 `Overfull \hbox`；导出全节 `2×2` 拼图逐页排查 `\flushbottom` 弹性白带与 `\FloatBarrier` 底部留白，通过 `1\linewidth` 图宽与 4～5 行实质收束段精准填平至版心 `88%–90%` 且零溢出。
+
+### 第 7 步：Overleaf 增量同步、全页“僵尸行”清零与双端回写
+上传新增/更新矢量图并增量同步 `.tex`（100% 保留作者线上微调），监听新 `output.pdf` 完成 `Recompile`；逐页 `waitForFunction` 扫描 Overleaf 真实渲染文本层清零全部 $\le 7$ 字“僵尸行”与页首冒号寡行，最终将线上定稿回写同步本地。
 
 ---
 
 ## 三、深度参考文档
 
-- `X.3` 全子节与 `X.4` 博士论文结构范式、脱敏/公开数据集检查表、14 列合并横置 `sidewaystable` 模板与 `colortbl+multirow` / `ulem` 排雷库：`references/exp-structure-and-tables.md`
-- `Songti SC + Times New Roman` 矢量数据图重绘配方、4 类多子图防碰撞策略、案例 `.pptx` 汉化裁边、`\FloatBarrier` 与拼图填平 `\flushbottom` 留白实战指南：`references/vector-charts-and-page-qa.md`
+- `X.3` 全子节与 `X.4` 博士论文结构范式、不可复现任务清理、脱敏/公开基准检查表、横置 `sidewaystable` 与精致淡灰细线分组主表双模板及三大 LaTeX 暗坑排雷库：`references/exp-structure-and-tables.md`
+- `matplotlib 3.7` 零缺字衬线重绘、原图复刻与独立代码归档、鲁棒性“同骨架同色配对 + 去点虚线”配色、双视角案例图与 Keynote 导出裁边、拼图填白及 Overleaf 防漏扫实战指南：`references/vector-charts-and-page-qa.md`
+- 四维文字精修诊所（去生造黑话、去公众号腔、去 AI 机械报数、反过度压缩讲人话）、案例图注零增行结论句与 $\le 7$ 字“僵尸行”全量清零手册：`references/prose-polish-and-refinement.md`

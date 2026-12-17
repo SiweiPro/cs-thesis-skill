@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.7.1] - 2026-12-17
+
+### Improved
+- **Skill 10 (`thesis-experiment-writing`)** — Major battle-tested upgrade capturing the full multi-backbone experiment workflow and multi-round doctoral refinement loop (`skills/thesis-experiment-writing/`):
+  - **Unreproducible-task pruning & cross-section cleanup** (`references/exp-structure-and-tables.md`): when dropping unavailable private industrial tasks and tightening `X.3.3` to `效果评估`, cleanly strips residual task mentions in `X.2.1` and `X.2.5` and syncs the master outline.
+  - **Grouped-backbone progression main table (`表 X-4` Template B) & adaptive `cc|cc` hyperparameter tables**: eliminates heavy black horizontal/vertical rules in favor of thin light-gray separators (`\midrule[0.35pt]`, `!{\color{black!22}\vrule width 0.4pt}`), centers standalone baseline names (`\multicolumn{1}{c}`) while keeping backbone blocks left-aligned with `\quad` hierarchy, bolds all proposed-method rows cleanly without cluttered underlines under two-tier soft shading (`tblBlue!25/55`), and replaces fixed-width hyperparameter columns with adaptive `cc|cc` to eliminate single-char wraps.
+  - **Faithful source-figure replication, probe-paired robustness colors & standalone Python archive** (`references/vector-charts-and-page-qa.md`): preserves exact source-paper plot styles across full dataset matrices (`2×4`) while fixing legacy script offset bugs; solves `matplotlib 3.7` CJK fallback via `font.family = ["Times New Roman", "Songti SC"]` and avoids mixing `$...$` + Chinese inside the same label; introduces **backbone-paired color coding + markerless translucent dashed baselines** for multi-backbone robustness plots; mirrors all plotting scripts cleanly into a standalone modifiable code folder; adds dual-view Case Study design (`2×2` drift diagnostics + selective-header `.pptx` localization preserving raw English entity text with macOS **Keynote** PDF fallback when PowerPoint AppleScript hits `-9074`).
+  - **4-dimension doctoral prose refinement clinic, zero-line-growth conclusion captions & full-page zombie-line sweeping** (`references/prose-polish-and-refinement.md`): eliminates unnatural jargon (e.g., `探针/Probe` across text, formulas, and figure axes), strips blog-style/overblown verbs (`拿下/登顶/全面刷新/抓手`), purges AI combinatoric counts & staircase templates (`全部 24 组 / 单调上升阶梯`), unpacks over-compressed mechanism prose into clear plain-Chinese cause-and-effect, appends zero-line-growth one-sentence takeaways to Case Study captions, fills bottom `\FloatBarrier` whitespace to `88%–90%` page height without spilling a single word, and uses `waitForFunction` on Overleaf PDF.js `.textLayer` to sweep all `≤7-char` zombie lines with incremental CodeMirror sync & `output.pdf` href change tracking.
+- Bumped repository version to **v0.7.1** across `README.md`, `README_EN.md`, `CHANGELOG.md`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.7.0] - 2026-12-16
 
 ### Added

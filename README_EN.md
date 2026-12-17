@@ -11,11 +11,11 @@ I am currently writing my own CS PhD dissertation—synthesizing several papers 
 So instead of keeping my workflow private, I packaged **the exact process I use to coach my coding/writing agent through my own dissertation** into reusable skills:
 
 - **Battle-tested, not theoretical prompts**: Every workflow, quality gate, and Python script in this repo has been refined through real drafting, figure iteration, LaTeX compilation, and Overleaf polishing on my own thesis.
-- **Continuously updated as I write**: Each time I finish a chapter and iron out new pitfalls, the verified workflow gets distilled and pushed here (currently **v0.7.0**, covering top-level planning, all key figures, Chapters 1–2, all four core method sections (`X.1` & `X.2`), and **experiment evaluation & chapter summaries (`X.3` & `X.4`)**; abstract polishing and blind-review Q&A are next).
+- **Continuously updated as I write**: Each time I finish a chapter and iron out new pitfalls, the verified workflow gets distilled and pushed here (currently **v0.7.1**, covering top-level planning, all key figures, Chapters 1–2, all four core method sections (`X.1` & `X.2`), and **experiment evaluation & chapter summaries (`X.3` & `X.4`)** with full refinement loops; abstract polishing and blind-review Q&A are next).
 
 If you're writing a CS Master's or PhD thesis, I hope these battle-tested skills save you hours of trial and error. **If you find this repo helpful, please consider leaving a Star ⭐ to follow along with upcoming chapters!**
 
-## Current Skills (v0.7.0)
+## Current Skills (v0.7.1)
 
 | Skill | Path | Purpose |
 |---|---|---|
@@ -29,7 +29,7 @@ If you're writing a CS Master's or PhD thesis, I hope these battle-tested skills
 | `thesis-related-work` | `skills/thesis-related-work/` | Chapter 2 Related Work drafting & Chapter 1 paired pure-keyword `✓/✗` task–method tables, formal impersonal doctoral prose with gentle 1–2 sentence limitations per subsection, live multi-API citation verification (`scripts/verify_bib_references.py` via DBLP/arXiv/OpenAlex), and compile-after-every-edit PDF/Overleaf QA |
 | `thesis-intro-writing` | `skills/thesis-intro-writing/` | Chapter 1 Introduction drafting & polishing: same-page color-coded task–method twin tables, native vector-PDF 2D complexity-progression landscape figure (`sidewaysfigure`), concise 3-paragraph challenge subsections, bold-underlined method first mentions & plain-language mechanism rewrites, anti-plagiarism 1-sentence-per-chapter roadmap, PDF line-fill/short-tail-line tuning, Overleaf TeX Live version alignment, and automated linting (`scripts/check_intro_quality.py`) |
 | `thesis-method-writing` | `skills/thesis-method-writing/` | Core method chapters (`X.1` & `X.2`) drafting & publication-grade polishing distilled across four CS PhD method chapters: single-name & core-cause pruning (with cross-chapter sync), 3-step opening causal chain with concept-anchored citations, industrial de-redundancy & evaluation-probe boundaries, full-width horizontal banner + `wraptable` task comparison layout (no chapter-number labels or parenthetical clutter), OOXML scaling-fidelity localization & SHA-256-safe multi-chapter PPTX merging, parallel `Definition X.3` formalization, 7-point blind-review math/mask/prefix/portable-macro audit, plain-language anti-jargon rewrites across `X.1–X.2.5`, compact single-line tables & flush equation numbers, PDF `<4-char` tail / page-top colon widow sweeping, and Overleaf pull-before-push QA |
-| `thesis-experiment-writing` | `skills/thesis-experiment-writing/` | Core method-chapter performance evaluation (`X.3`) and chapter summary (`X.4`) workflow: strict terminology & module lock with `X.2`, full enterprise/platform anonymization with privacy footnote & neutral public-dataset framing, coherent subsection sequencing, unified multi-dataset landscape `sidewaystable` (preventing `colortbl+multirow` header masking and `ulem` math-underline crashes), `Songti SC + Times New Roman` vector chart re-plotting with zero text collision, Case Study `.pptx` OOXML localization, live multi-API baseline citation upgrades, `\FloatBarrier` float locking, contact-sheet visual QA for `\flushbottom` stretched whitespace gaps, two-paragraph chapter summaries, and Overleaf pull-before-push sync |
+| `thesis-experiment-writing` | `skills/thesis-experiment-writing/` | Core method-chapter performance evaluation (`X.3`) and chapter summary (`X.4`) workflow: strict terminology & unreproducible-task cleanup with `X.2`, enterprise anonymization & neutral public-dataset framing, landscape `sidewaystable` + clean thin-gray grouped-backbone main tables (`\midrule[0.35pt]`, centered standalone baselines, bold-only ours, `colortbl+multirow`/`ulem` immunity), faithful source-style `Songti SC + Times New Roman` vector chart re-plotting (backbone-paired robustness colors with markerless dashed baselines, `matplotlib 3.7` CJK fallback, standalone modifiable Python archive), dual-view Case Study (`2×2` drift diagnostics + selective-header `.pptx` localization with Keynote export), 4-dimension prose clinic (anti-jargon, anti-blogism, anti-AI combinatoric counts, plain-language mechanism explanation), zero-line-growth conclusion captions, contact-sheet whitespace filling, full-page `waitForFunction` `≤7-char` zombie-line sweeping, and incremental Overleaf sync |
 
 ## Quick Start
 
@@ -65,7 +65,7 @@ python3 ~/.agents/repos/cs-thesis-skill/scripts/check_skill_integrity.py
 
 ## Roadmap
 
-Built iteratively alongside active CS PhD thesis writing. Completed through **v0.7.0** (planning, figures, Chapters 1–2, all four core method sections, and experiment evaluation & chapter summaries). Planned next modules include de-AI abstract & prose polishing (`v0.8.0`) and blind-review Q&A simulation (`v0.9.0`).
+Built iteratively alongside active CS PhD thesis writing. Completed through **v0.7.1** (planning, figures, Chapters 1–2, all four core method sections, and battle-tested experiment evaluation & chapter summaries with multi-round refinement). Planned next modules include de-AI abstract & prose polishing (`v0.8.0`) and blind-review Q&A simulation (`v0.9.0`).
 
 ## Acknowledgements
 
