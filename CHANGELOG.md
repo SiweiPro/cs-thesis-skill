@@ -2,6 +2,17 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.7.2] - 2026-12-18
+
+### Improved
+- **Skill 10 (`thesis-experiment-writing`)** — Second-round battle-tested upgrade distilled from multi-benchmark RL/tool-use experiment drafting & live Overleaf QA (`skills/thesis-experiment-writing/`):
+  - **Portrait full-width-banner main table (`Template C`) & `sidewaystable` height-overflow prevention** (`references/exp-structure-and-tables.md`): documents why forcing `>20`-row tables into `\begin{sidewaystable}` with `\resizebox{\textwidth}{!}` clips captions and final rows off landscape vertical margins (~15 cm), and provides a clean upright portrait `\begin{table}[p]` template using full-width tinted group sub-headers (`\rowcolor{black!6}\multicolumn{12}{c}`), thin light-gray dividers, and compact ASCII-parenthesis deltas.
+  - **Single-float twin Case Study table packing (`Template D`)**: places all case-study prose before the tables and stacks two structured multi-step trajectory tables (`p{0.96\textwidth}` + inline `\textcolor[RGB]{...}` semantic tags, zero `tabularx` dependency) inside one `\begin{table}[p]` float (`\vspace{14pt}`), eliminating half-page blanks and sparse trailing `X.4` orphan pages.
+  - **Strictly symmetric centered ablation bar charts & script-reproduction checks** (`references/vector-charts-and-page-qa.md`): replaces asymmetric right-padded `xlim` (which shifted bars off-center and narrowed bar widths) with symmetric `xlim(-0.85, n - 1 + 0.85)`, chunkier bars (`bar_w = 0.84`), and external right-aligned upper/lower reference-line value badges with white bboxes; adds checklist guards for legacy source-script dataset-label typos and RNG call ordering in clustering plots.
+  - **Upgraded 4-clinic plain-Chinese prose refinement & tightened `≤8-char` zombie-line sweep** (`references/prose-polish-and-refinement.md`): prevents narrowing full-range takeaways to extreme endpoints (always state all-noise superiority first), adds explicit offline data-quality threshold contrast (gold demonstrations vs. lightly filtered experience absorbed by in-context learning and optimization rewards), introduces plain-Chinese Case Study & `X.4 本章小结` de-jargonizing clinics (banning 170–280-char stacked run-ons), adds `呈……态势` to blogisms cleanup, and tightens Overleaf `.textLayer` zombie scanning from `≤7` to `≤8` chars.
+  - **Hardened Overleaf automation & QA safety rules** (`references/vector-charts-and-page-qa.md`): enforces live Overleaf screenshot inspection on all complex tables, root-only `main.bib` verification (eliminating accidental subfolder shadow copies) paired with `Clear cache and recompile` for `.bbl` refreshes, and `input[type="file"]:not([webkitdirectory])` for reliable file uploads.
+- Bumped repository version to **v0.7.2** across `README.md`, `README_EN.md`, `CHANGELOG.md`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.7.1] - 2026-12-17
 
 ### Improved

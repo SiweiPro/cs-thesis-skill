@@ -49,9 +49,13 @@
   2. 4 列成对超参数表优先使用 **`@{ }cc|cc@{ }` 自适应列宽**配合 `\resizebox{\textwidth}{!}`，天然消灭所有单元格单字折行；
   3. 分组主实验表去掉首列右侧粗黑竖线，以极细淡灰隔线分隔设置块与分组块（`!{\color{black!22}\vrule width 0.4pt}` 与 `\arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}`），通透雅致。
 
+### 暗坑 4：超过 20 行的长表误塞进横置 `sidewaystable` 导致表题与末行惨遭切边！
+- **翻车现象**：在 `sidewaystable` 中使用 `\resizebox{\textwidth}{!}` 仅约束了横版宽度（$\approx 22\text{ cm}$），而**不约束横版高度**（对应竖版版心宽 $\approx 15\text{ cm}$）！当主实验表含 25～35 行（如 3 组不同基座模型 $\times$ 8 个方法 + 若干独立基线）时，整表高度轻松突破 18 cm，编译 0 Error 却会把右侧表题切掉一半、最底部的 `本文方法` 整行直接切出页面左边界；
+- **标准解法**：凡行数 $> 20$ 且数据列为 4 字符短数值（无 `±` 标准差）的主实验表，**一律放弃 `sidewaystable`**，改用下方**模板 C（正常竖版单页 + 横跨整表的分组横幅行）**，宽约 14.5 cm、高约 17 cm $\ll 22.5\text{ cm}$ 竖版版心高，零旋转、零切边！
+
 ---
 
-## 三、两类出版级主实验表标准模板
+## 三、三类出版级主实验表与双案例合排标准模板
 
 ### 模板 A：四数据集统一横置主实验表（`sidewaystable`，14 列）
 
@@ -130,6 +134,78 @@
     \bottomrule
   \end{tabular}
   }
+\end{table}
+```
+
+### 模板 C：多基座短数值长表（25～35 行 → 正常竖版单页分组横幅主表，彻底免疫 `sidewaystable` 纵高截断）
+
+将最左侧“类别/基座”列改造为横跨整表的浅灰分组横幅行（`\rowcolor{black!6}\multicolumn{12}{c}`），用半角括号 `(+6.3)` 紧缩最右均值增幅列，竖版单页舒展居中：
+
+```latex
+\begin{table}[p]
+  \centering
+  \scriptsize
+  \caption[本文方法与对比基线在两类任务共 10 个公开数据集上的效果评估（\%）]{本文方法与对比基线在两类任务共 10 个公开数据集上的效果评估（\%）：各基座组内最优以加粗标示、次优以下划线标示，最右列括号内数值标注相对同基座基础算法的平均绝对变化。}
+  \label{tab:exp-portrait-banner}
+  \setlength{\aboverulesep}{0pt}
+  \setlength{\belowrulesep}{0pt}
+  \renewcommand{\arraystretch}{1.24}
+  \setlength{\tabcolsep}{2.8pt}
+  \resizebox{\textwidth}{!}{
+  \begin{tabular}{@{}l!{\color{black!22}\vrule width 0.4pt}ccccc!{\color{black!22}\vrule width 0.4pt}ccccc!{\color{black!22}\vrule width 0.4pt}c@{}}
+    \toprule
+    \rowcolor{tblBlue!85}
+    & \multicolumn{5}{c!{\color{black!22}\vrule width 0.4pt}}{\rule{0pt}{10.5pt}\textbf{任务一（Metric-1）}\rule[-3.5pt]{0pt}{0pt}} & \multicolumn{5}{c!{\color{black!22}\vrule width 0.4pt}}{\textbf{任务二（Metric-2）}} & \\
+    \arrayrulecolor{black!22}\cmidrule(lr){2-6}\cmidrule(lr){7-11}\arrayrulecolor{black}
+    \rowcolor{tblBlue!85}
+    \multicolumn{1}{c!{\color{black!22}\vrule width 0.4pt}}{\multirow{-2}{*}{\textbf{对比方法}}} & \rule{0pt}{9.5pt}\textbf{D1}\rule[-3.5pt]{0pt}{0pt} & \textbf{D2} & \textbf{D3} & \textbf{D4} & \textbf{D5} & \textbf{D6} & \textbf{D7} & \textbf{D8} & \textbf{D9} & \textbf{D10} & \multirow{-2}{*}{\textbf{平均分}} \\
+    \midrule
+    \rowcolor{black!6}
+    \multicolumn{12}{c}{\rule{0pt}{9.5pt}\textbf{基于 Backbone-A 的单步 / 多步强化学习方法}\rule[-3pt]{0pt}{0pt}} \\
+    \arrayrulecolor{black!18}\midrule[0.35pt]\arrayrulecolor{black}
+    Base-RL\cite{ref1} & 20.0 & 13.3 & \textbf{72.0} & 86.0 & 81.0 & 7.3 & 39.0 & 36.3 & 15.2 & 36.8 & 40.7 (基线) \\
+    \arrayrulecolor{black!15}\midrule[0.3pt]\arrayrulecolor{black}
+    Strong-RL\cite{ref2} & \underline{23.3} & \underline{20.0} & \underline{71.4} & 85.0 & \underline{82.5} & \underline{15.8} & \underline{42.4} & \underline{43.7} & \underline{18.7} & \underline{43.2} & \underline{43.7} ($+3.0$) \\
+    \rowcolor{tblBlue!35}
+    \textbf{Ours（本文）} & \textbf{24.5} & \textbf{24.8} & \textbf{72.0} & \textbf{87.2} & \textbf{82.8} & \textbf{18.0} & \textbf{45.8} & \textbf{48.9} & \textbf{20.5} & \textbf{45.9} & \textbf{47.0} \textcolor{deepLightRed}{\textbf{(+6.3)}} \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+```
+
+### 模板 D：双案例结构化多步轨迹表同浮动页合排（消除半页留白与 `X.4` 孤段）
+
+当案例分析需展示两张结构化推理/工具调用轨迹表时，若拆作两张独立浮动表，极易在第一张表下方形成半页空白并把 `X.4 本章小结` 末段顶成孤页。标准做法：**先写完案例分析全部正文，再将两张表合并放入同一个 `\begin{table}[p]`（以 `\vspace{14pt}` 间隔）**，使用原生 `tabular` 的 `p{0.96\textwidth}` + `\textcolor[RGB]{...}` 彩色结构标签（无需 `tabularx`，兼容 `tectonic` 与 Overleaf TeX Live 2022）：
+
+```latex
+\begin{table}[p]
+  \centering
+  \scriptsize
+  \caption[任务一多步推理案例分析]{任务一多步推理案例分析：……}
+  \label{tab:exp-case-1}
+  \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+  \renewcommand{\arraystretch}{1.10}\setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}p{0.96\textwidth}@{}}
+    \toprule
+    \rowcolor{tblBlue!85} \textbf{测试样本（任务一数据集）} \\
+    \midrule
+    \textbf{问题}：... \quad \textbf{标准答案}：... \\
+    \arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}
+    \rowcolor{tblBlue!25} \textbf{本文方法独立多步推理轨迹} \\
+    \arrayrulecolor{black!20}\midrule[0.35pt]\arrayrulecolor{black}
+    \textcolor[RGB]{160,35,25}{\texttt{<think>}} ... \textcolor[RGB]{160,35,25}{\texttt{</think>}} \\
+    \textcolor[RGB]{1,94,114}{\texttt{<tool>}} ... \textcolor[RGB]{1,94,114}{\texttt{</tool>}} \\
+    \textcolor[RGB]{125,82,15}{\texttt{<result>}} ... \textcolor[RGB]{125,82,15}{\texttt{</result>}} \\
+    \textcolor[RGB]{25,115,65}{\texttt{<answer>}} ... \textcolor[RGB]{25,115,65}{\texttt{</answer>}} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{14pt}
+
+  \caption[任务二多步推理案例分析]{任务二多步推理案例分析：……}
+  \label{tab:exp-case-2}
+  % 同样结构的第二张轨迹表，双表合计占满 ~88%-92% 单页，零留白！
 \end{table}
 ```
 
