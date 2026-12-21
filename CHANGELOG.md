@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.7.3] - 2026-12-21
+
+### Improved
+- **Skill 10 (`thesis-experiment-writing`)** — Third-round battle-tested upgrade distilled from multi-task long-horizon experiment drafting, chart/table density polishing, and thesis-wide punctuation & plain-language refinement (`skills/thesis-experiment-writing/`):
+  - **Strict experimental terminology & zero-clutter table headers** (`references/exp-structure-and-tables.md`, `references/prose-polish-and-refinement.md`): enforces “子训练任务” over informal “训练路线”, strictly separates “评测数据集” from “评估指标” across prose and captions, cleans top-level Chinese task headers (no redundant English/parentheses), simplifies backbone group banners (`XXX 骨架模型`) and untuned rows (`基座模型`), and expands every abbreviated column dataset name inside table captions.
+  - **Float density & visual fullness (`[t!]` text sharing + 4-bar solid ablation charts)** (`references/exp-structure-and-tables.md`, `references/vector-charts-and-page-qa.md`): avoids isolating 65%–78%-height main tables and `4×2` training-dynamics plots on dedicated `[p]` float pages by tightening figure aspect ratios (`figsize=(12.2, 8.15)`) and pairing `[t!]` with 10–15 lines of adjacent analysis; upgrades 2-ablation comparisons from sparse 2-bar + dashed-line subplots to full 4-bar solid charts (baseline / `w/o A` / `w/o B` / full method) with no horizontal dashed clutter; adds explicit stripping of draft preview watermarks.
+  - **Full-page long-horizon trace Case Study (`Template E`)** (`references/exp-structure-and-tables.md`): provides a dedicated full-page 4-column template for 60+ turn execution traces (narrowing right-hand commentary to `0.16\textwidth` for concise 9–11 char summaries so `<think>` reasoning + tool calls occupy `0.68\textwidth`, preserving full timeline milestones with `...` for routine steps, explicitly framing selected traces as baseline-failed vs. proposed-succeeded cases, and sanitizing missing CJK/non-Latin glyphs to avoid PDF empty boxes).
+  - **Thesis-wide em-dash cleanup & plain-Chinese ablation clinic** (`references/prose-polish-and-refinement.md`): eliminates explanatory em-dashes (`——` / `—`, preserving standard compound hyphens) across chapters while guarding against newly introduced `≤8-char` zombie lines, and adds concrete before/after rewrites converting dense ablation jargon into clear physical cause-and-effect prose.
+- Bumped repository version to **v0.7.3** across `README.md`, `README_EN.md`, `CHANGELOG.md`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.7.2] - 2026-12-18
 
 ### Improved

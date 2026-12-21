@@ -1,6 +1,6 @@
 ---
 name: thesis-experiment-writing
-description: Use when drafting, adapting from published papers, or polishing the performance evaluation and chapter summary sections (X.3 性能验证 and X.4 本章小结) of a Computer Science Master's or PhD thesis — covers cross-section terminology lock & unreproducible-task pruning with X.2, corporate/platform anonymization & neutral public-dataset framing, three publication-grade main-table templates (landscape sidewaystable, grouped-backbone thin-gray-rule table, and upright portrait full-width-banner table avoiding >20-row sidewaystable height clipping, fixing colortbl+multirow header masking and ulem crashes), single-float twin case-study packing without half-page blanks, faithful source-style Songti+Times New Roman vector chart re-plotting (probe-paired colors with markerless dashed baselines, strictly symmetric centered chunky ablation bars with external reference badges, matplotlib 3.7 CJK fallback, standalone modifiable Python archive), dual-view Case Study (2x2 drift diagnostics + selective-header PPTX localization with Keynote PDF export), full-range conclusion-first captions, 4-dimension prose refinement (eliminating jargon like '探针', blogisms like '呈……态势', AI combinatoric counts, over-compressed mechanism prose, and run-on case-study/X.4 jargon walls), live multi-API citation upgrades, contact-sheet whitespace filling, full-page waitForFunction zombie-line (<=8-char) sweeping, and safe Overleaf Pull-Before-Push sync (root-only main.bib & cache-clear recovery, non-directory upload selector, mandatory live screenshot check on complex tables).
+description: Use when drafting, adapting from published papers, or polishing the performance evaluation and chapter summary sections (X.3 性能验证 and X.4 本章小结) of a Computer Science Master's or PhD thesis — covers cross-section terminology lock & unreproducible-task pruning with X.2, strict dataset-vs-metric & sub-task wording precision, corporate/platform anonymization & neutral public-dataset framing, publication-grade main-table templates (landscape sidewaystable, grouped-backbone thin-gray-rule table, upright portrait full-width-banner table avoiding >20-row sidewaystable height clipping, clean Chinese group headers with caption-expanded column acronyms, [t!] text-sharing layout avoiding isolated half-empty float pages, fixing colortbl+multirow header masking and ulem crashes), single-float twin and full-page long-horizon trace Case Study templates (narrow 0.16 commentary / wide 0.68 <think>+tool ratio, baseline-fail vs. ours-pass framing, missing-glyph sanitization), faithful source-style Songti+Times New Roman vector chart re-plotting (probe-paired colors with markerless dashed baselines, 4-bar solid ablation charts without dashed clutter when only two single-module ablations exist, strictly symmetric centered chunky ablation bars, draft watermark stripping, matplotlib 3.7 CJK fallback, standalone modifiable Python archive), dual-view Case Study (2x2 drift diagnostics + selective-header PPTX localization with Keynote PDF export), full-range conclusion-first captions, thesis-wide em-dash elimination & 4-dimension plain-Chinese prose refinement (eliminating jargon like '探针', blogisms like '呈……态势', AI combinatoric counts, over-compressed mechanism/ablation prose, and run-on case-study/X.4 jargon walls), live multi-API citation upgrades, contact-sheet whitespace filling, full-page waitForFunction zombie-line (<=8-char) sweeping, and safe Overleaf Pull-Before-Push sync (root-only main.bib & cache-clear recovery, non-directory upload selector, mandatory live screenshot check on complex tables).
 ---
 
 # 核心方法章实验评估与小结（`X.3 性能验证` 与 `X.4 本章小结`）全链路撰写、重绘与精调指南 (`thesis-experiment-writing`)
@@ -29,6 +29,7 @@ description: Use when drafting, adapting from published papers, or polishing the
 
 ### 铁律 1：全章口径零穿帮、不可复现任务果断删节与全面脱敏
 - **与 `X.2` 双向口径锁死**：通篇统一学位论文定稿单一方法名（`\oursX{}`），彻底清除 `X.2` 已剥离旧模块及脚本笔误；若因私有数据不可复现删去某子任务并将 `X.3.3` 收紧为简洁的 **`效果评估`**，必须同步反向清理 `X.2.1` 任务定义与 `X.2.5` 损失函数中的残留句，并联动更新 `X.3` 节首导语与 `毕业论文框架.md`；
+- **严守实验术语边界**：多任务联合训练统一称作**“子训练任务”**（忌称“训练路线”）；严密区分**“评测数据集”**与**“评估指标”**（列举 10 个测试基准时一律称“10 个评测数据集”，绝不误写作“10 项评测指标”；“评估指标”仅用于准确率、解决率、F1、策略熵等度量维度）；
 - **企业脱敏 + 公开基准中性化**：涉及真实工业数据时首次配隐私合规脚注并全篇脱敏为“某/该业务平台”（全局 `grep` 品牌名 0 命中）；开源公开基准全章统一称作**公开数据集**，绝不反复贴“合成”标签。
 
 ### 铁律 2：对标优秀博士论文的 `X.3.1` / `X.3.2` 骨架与两段式 `X.4 本章小结`
@@ -39,7 +40,7 @@ description: Use when drafting, adapting from published papers, or polishing the
 ### 铁律 3：三类出版级主实验表（含 `sidewaystable` 纵高截断排雷）与三大表格暗坑免疫
 - **场景 A（主集 + 公开集 12～15 列且行数 $\le 20$ 行）**：采用横置整页 `\begin{sidewaystable}` 合为一张统一主表；**⚠️ 硬预警**：超过 ~20 行的长表严禁硬塞进 `sidewaystable`（`\resizebox{\textwidth}{!}` 只缩横宽 $\approx 22\text{ cm}$ 而不限横高 $\approx 15\text{ cm}$，极易把表题与末行 `本文方法` 直接切出页边！）；
 - **场景 B（上方独立基线 + 下方多骨架分组递进表）**：去掉首列黑竖线，改用极细淡灰列隔线（`!{\color{black!22}\vrule width 0.4pt}`）与柔灰分组横线（`\midrule[0.35pt]`）；上方独立基线名用 `\multicolumn{1}{c}` 居中，下方骨架与 `\quad` 变体左对齐，两阶柔蓝底纹（`tblBlue!25/55`）下本文完整方法全行标粗；
-- **场景 C（多基座短数值 25～35 行主表 → 竖版横跨分组横幅单页表）**（完整代码见 `references/exp-structure-and-tables.md`）：当各列为 4 字符短数值（如无 `±` 的 `Pass@1/F1`）且超过 20 行时，直接用**正常竖版 `\begin{table}[p]`**，将最左侧“类别/基座”列改为 4～5 条**横跨整表的浅灰分组小标题行**（`\rowcolor{black!6}\multicolumn{12}{c}`），配 `\arraystretch{1.24}` 与柔蓝高亮本文行，告别歪头看表与截断风险；
+- **场景 C（多基座短数值 25～35 行主表 → 竖版横跨分组横幅单页表）**（完整代码见 `references/exp-structure-and-tables.md`）：当各列为 4 字符短数值（如无 `±` 的 `Pass@1/F1`）且超过 20 行时，直接用**正常竖版 `\begin{table}[p]`**（若高度适中在版心 65%～78% 内，优先改用 **`[t!]` 与下方 10～15 行正文同页排布**，避免表格孤零零霸占整页！），将最左侧“类别/基座”列改为 4～5 条**横跨整表的浅灰分组小标题行**（`\rowcolor{black!6}\multicolumn{12}{c}`），配 `\arraystretch{1.24}` 与柔蓝高亮本文行；表头顶层任务名用纯净中文（去多余英文与括号），未微调行直写 `基座模型`（忌造“纯推理起点”生硬词），骨架组横幅直写 `XXX 骨架模型`（忌写冗长的“基于 XXX 的优化方法”），表中缩略数据集名（如 `DS-B`）必须在表题中写明全称；
 - **三大 LaTeX 暗坑免疫**：带 `$\pm$` 数值次优一律用 `\underline{...}`（禁用 `ulem` 的 `\ul{...}`）；两行着色表头必用 `\multirow{-2}` 放第二行防吞字；等宽下标写作 `\texttt{w/ MTA}${}_{\mathrm{MLP}}$`。
 
 ### 铁律 4：原论文风格忠实复刻、全量数据集呈现与可修改 Python 代码归档
@@ -49,19 +50,19 @@ description: Use when drafting, adapting from published papers, or polishing the
 
 ### 铁律 5：鲁棒性同色配对、消融柱状图严格对称居中与多子图零碰撞验收
 - **鲁棒性多骨架对比黄金配色**（详见 `references/vector-charts-and-page-qa.md`）：同一骨架模型的“本文抗噪曲线”与“均匀基线”**必须共享同一色系**——本文曲线用不透明实线 + 星标（`alpha=0.98`）凸显衰减趋势，均匀基线用**同色半透明无点虚线**（`alpha=0.45`, 无 `marker`）退居背景；
-- **消融柱状图严格对称居中 + 加宽柱体**：切忌为右侧参考线数值扩展不对称 `xlim` 把柱群挤偏到左侧！一律用**严格对称 `xlim(-0.85, n - 1 + 0.85)`** 与较宽柱体（`bar_w ≈ 0.84`），将上限参考线数值右对齐置于上虚线**上方**（`va="bottom"`）、下限参考线数值右对齐置于下虚线**下方**（`va="top"`）并配纯白底框；
-- **原脚本笔误/随机种子核查 + 160 DPI 目视终验**：移植原绘图脚本时必查数据集子图标签错位（如误把 A 标成 B）及依赖 RNG 调用次序的聚类点数复现，每张图导出 ≥160 DPI PNG 逐像素确认零压线。
+- **消融柱状图饱满排版（多消融对称居中 vs 两消融升级 4 满柱）**：① 当单子图含 4～6 个消融变体并配上下参考线时，一律用**严格对称 `xlim(-0.85, n - 1 + 0.85)`** 与较宽柱体（`bar_w ≈ 0.84`），将上限/下限参考线数值右对齐外置并配纯白底框；② **若仅有 2 个核心单项消融变体（`w/o A`、`w/o B`），切忌只画 2 根单薄柱子配横虚线**，应直接画出**4 根并排满柱**（基础基线 / `w/o A` / `w/o B` / 完整方法）并去掉横虚线，构图饱满直观；
+- **清零预览水印、调优动态图纵横比与 160 DPI 目视终验**：移植原绘图脚本时必清除预览草稿残留角标（如“含模拟/文/模”），同步排查子图数据集名称张冠李戴与 RNG 次序；多行训练动态图（如 `4×2`）优先收紧纵横比（如 `figsize=(12.2, 8.15)`）配合 `[t!]` 让下方自然排入正文剖析，避免图孤占一页；每张图导出 ≥160 DPI PNG 逐像素确认零压线。
 
-### 铁律 6：双视角/双轨迹案例分析设计、单浮动页合排防留白 & `.pptx` 局域汉化
+### 铁律 6：双视角/双轨迹与单页满版长程案例表（`Template D/E`）& `.pptx` 局域汉化
 - **定量诊断 `2×2` + 原论文 `.pptx` 局域汉化**：围绕同一典型样本，图 A 用 `2×2` 四维指标呼应 `X.1` 痛点，图 B 复制 `.pptx` 副本仅汉化结构标题（保留节点/文本内英文），严守 ECMA-376 `<a:rPr>` 与 ZIP CRC 校验，macOS PowerPoint `-9074` 沙箱报错时改用 **Keynote 原生导出 PDF** + Ghostscript `bbox` 无损裁边；
-- **结构化多步轨迹双案例表同页合排防留白**：若案例分析包含两张带彩色结构标签（`\textcolor[RGB]{...}`）的问答/工具调用轨迹表（标准 `tabular` `p{0.96\textwidth}`，无需 `tabularx`），**将全部正文置于两表之前，并将两表合并进同一个 `\begin{table}[p]` 浮动体（以 `\vspace{14pt}` 间隔）**，彻底消除两表分拆引发的半页留白与 `X.4` 末页孤段。
+- **双短轨迹同页合排（`Template D`）vs 单例超长程全页轨迹表（`Template E`）**：短多步轨迹两表合并进同一个 `\begin{table}[p]`（以 `\vspace{14pt}` 间隔）防半页留白；若是数十轮的超长程真实执行日志（如代码修复/沙箱调试），应按完整时间脉络抽取全流程轮次（过渡步以 `...` 简略）**单案例撑满整页**，并将最右“阶段评述”列缩窄至 `0.16\textwidth`（9～11 字）、把主宽 `0.68\textwidth` 让渡给 `<think>` 代表性思考过程与工具操作，导语中明确点出**“所选案例在原始基线下求解失败、在本文方法下成功通过全部测试”**，并将 LaTeX 中英字体不支持的罕见字符（如日文假名）等价转为罗马音避免渲染方框。
 
-### 铁律 7：四维文字精修（去黑话、去公众号腔、全区间结论前置、案例与小结讲人话）
+### 铁律 7：全文清零解释性破折号与四维文字精修（去黑话、去公众号腔、全区间结论前置、消融/案例/小结讲人话）
 - **详见 `references/prose-polish-and-refinement.md`**：
-  1. **清零生造黑话**：把“探针 / `Probe`”等别扭词从正文、公式符号及**图表坐标轴**同步清零，统一换为自然学术术语；
+  1. **清零生造黑话与解释性破折号**：把“探针 / `Probe`”等别扭词从正文、公式符号及**图表坐标轴**同步清零；全局清零解释性破折号（`——` 与英文长破折号 `—`，仅保留“推理—动作—观测”类标准复合词连字符），统一改写为自然逗号、冒号或“即/例如”句式并复核零新增僵尸行；
   2. **清零公众号浮夸词与 AI 机械报数**：全面剔除“拿下 / 登顶 / 全面刷新 / 呈平缓回落态势 / 抓手 / 赋能”等浮夸词，以及“全部 24 组 / 单调上升阶梯”等 AI 模板腔；
   3. **主结论覆盖全区间不窄化 + 亮出数据质量门槛对比**：例如鲁棒性实验的图注与正文首句须先点明“即便增大噪声，**全部噪声设置下**均优于基线”（勿窄化为只提极端端点）；对比离线学习基线时明确点出“传统方法强依赖高质量标准轨迹，本文仅作基础筛选，低质量样本可由上下文学习能力与策略优化机制（如检索奖励）共同吸收”；
-  4. **反过度压缩与反长难句堆叠（把案例与 `X.4` 讲成人话）**：绝不把公式机理压成电报体，也绝不把两道案例分析或 `X.4` 方法总结揉成 170～280 字的超长嵌套定语句——案例解析用短句先用大白话说清原题在算什么/搜什么再讲分步过程，`X.4` 方法回扣拆成两句“先讲采样/建模怎么做，再讲优化/过滤怎么起效”。
+  4. **反过度压缩与反长难句堆叠（把机理、消融、案例与 `X.4` 讲成人话）**：绝不把公式机理或消融归因压成晦涩长名词（如用“强行拿旧缓存覆写新前缀会让模型训练时看到与实际推理不符的上文”“被拆成多段的失败轨迹会在损失计算中占过多权重，拖偏整体更新”替代抽象术语墙），也绝不把案例分析或 `X.4` 方法总结揉成 170～280 字的超长嵌套定语句——先用大白话说清原题与机制因果再落脚结论。
 
 ### 铁律 8：新增基线文献 100% 在线实查与顶会升级
 - 对 `X.3` 新引入的全部对比基线、公开基准、编码器与大语言模型，逐条经 **Crossref / DBLP / OpenAlex / arXiv API** 核实最新状态，将旧预印本升级为正式顶会/顶刊记录，核对作者与页码后写入 `main.bib`，编译确认 **0 `[?]` 缺失引用**。
