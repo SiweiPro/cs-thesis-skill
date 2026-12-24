@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.8.0] - 2026-12-24
+
+### Added
+- **Skill 11: `thesis-conclusion-writing`** — Complete final Conclusion & Future Work chapter (`总结与展望`) drafting, multi-round prose register balancing, full-page spillover control, and Overleaf co-editing verification workflow (`skills/thesis-conclusion-writing/`):
+  - **Cross-chapter fact locking & `X.1` key-problem → method → resolution 4-beat synthesis** (`references/structure-and-problem-binding.md`): mandates auditing core method chapters (`X.1`–`X.4`) as the single source of truth so stale outlines/abstracts never leak pruned modules or dropped experiments into the conclusion; standardizes unified `"本文研究…"` subject framing (banning dangling `"研究了…"`) and binds every contribution paragraph explicitly to both `X.1` key problems (`难点一` / `难点二`) with plain-language mechanism explanations and verified empirical takeaways (including empirically proven cross-chapter method synergy).
+  - **Constructive limitation boundaries & cross-chapter frontier outlook elevation** (`references/structure-and-problem-binding.md`): distinguishes principled, constructive scope/assumption boundaries from blind-review-harming self-sabotage (`7.2`), and elevates future work (`7.3`) from narrow micro-experiment patches into 3–4 cross-chapter research frontiers with a concise closing paragraph (no extra chapter summary).
+  - **3-second-readable topic sentences & two-stage `"de-jargonize → de-colloquialize"` doctoral prose clinic** (`references/prose-register-and-page-qa.md`): replaces dense 20–30-char compressed noun-chain lead-ins in `7.2` and `7.3` with immediately clear topic sentences; provides a battle-tested 20-entry replacement lexicon removing colloquialisms introduced during plain-language rewriting (`差异很大 → 存在较大差异`, `来做 → 开展`, `能学到多好 → 语义归纳能力`, `看不到 → 无法获取`, `训好 → 训练得到`, `弄清楚 → 明确`, etc.) to lock prose in the formal-yet-lucid doctoral register with zero explanatory em-dashes or AI clichés.
+  - **Full-page spillover control & Overleaf Pull-Before-Push `.textLayer` verification** (`references/prose-register-and-page-qa.md`): tightens 5–10-line trailing-page overflows cleanly back into 4–5 balanced full pages without touching template spacing; enforces Pull-Before-Push diffs (catching author manual edits and incidental typos like `非线形 → 非线性`), targeted CodeMirror 6 range `dispatch` preserving untouched sections, `output.pdf` href refresh checks, and full-page `.textLayer` `≤8-char` zombie-line sweeping.
+- Registered Stage 11 (`thesis-conclusion-writing`) and upgraded repository version to **v0.8.0** across `README.md`, `README_EN.md`, `CHANGELOG.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `skills/using-cs-thesis/SKILL.md`, `scripts/check_skill_integrity.py`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.7.3] - 2026-12-21
 
 ### Improved

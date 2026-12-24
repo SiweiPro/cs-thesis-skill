@@ -44,6 +44,7 @@ EXPECTED_SKILLS = [
     "thesis-intro-writing",
     "thesis-method-writing",
     "thesis-experiment-writing",
+    "thesis-conclusion-writing",
 ]
 
 PRIVACY_PATTERNS = [

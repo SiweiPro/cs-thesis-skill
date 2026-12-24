@@ -14,5 +14,6 @@
 - 第1章《绪论》撰写、图表演进、通俗精调与防查重：`skills/thesis-intro-writing/SKILL.md`
 - 核心方法章（`X.1` 与 `X.2`）撰写、数学自检与通俗打磨：`skills/thesis-method-writing/SKILL.md`
 - 核心方法章实验评估与小结（`X.3` 与 `X.4`）撰写、矢量重绘与版面质检：`skills/thesis-experiment-writing/SKILL.md`
+- 终章《总结与展望》撰写、语体平衡与版面质检：`skills/thesis-conclusion-writing/SKILL.md`
 
 遵循原则：一次只问一个聚焦问题；不编造未核实的数据或文献；研究总图优先通过 `scripts/generate_thesis_overview.py` 输出原生可编辑的 `.pptx` 和 `.drawio` 文件。
