@@ -16,7 +16,7 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 3. **口径全仓唯一**：论文总题目、研究内容小节标题、框架依据文档、研究总图文字四处严格锁定、零偏差同步。
 4. **图表原生可编辑**：毕业论文总图与机理图优先生成原生可编辑的 `.pptx` / `.drawio` 矢量源文件，拒绝无法修改文字的纯位图和卡通化风格。
 
-## 当前已实现技能（v0.8.0）
+## 当前已实现技能（v0.9.0）
 
 | 序号 | 技能名称 | 路径 | 适用阶段与核心产出 |
 |------|----------|------|--------------------|
@@ -32,11 +32,12 @@ description: Use when planning, structuring, titling, or diagramming a Computer 
 | 9 | `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（第3～6章 `X.1` 与 `X.2`）撰写与出版级打磨：单一命名与主因聚焦（含跨章同步）、开篇三步因果精准配引、去冗余/评估探针界定、水平通栏图 + `wraptable` 环绕表、原图缩放保真与多章无损合并、盲审级公式自检与“说人话”去黑话改写、单行紧凑表格与防掉行公式、PDF 寡尾行清零及 Overleaf Pull-Before-Push 验收 |
 | 10 | `thesis-experiment-writing` | `skills/thesis-experiment-writing/SKILL.md` | 核心方法章实验评估与小结（`X.3` 与 `X.4`）全链路撰写与重绘：与 `X.2` 零穿帮口径、全面企业脱敏与公开数据集规范、多数据集统一横置 `sidewaystable`（修复 `colortbl+multirow` 遮字与 `ulem` 下划线报错）、`Songti SC + Times New Roman` 中文矢量数据图重绘与案例 PPTX 高精汉化、多源 API 升级基线文献、`\FloatBarrier` 锁图与拼图填平 `\flushbottom` 留白、两段式本章小结 |
 | 11 | `thesis-conclusion-writing` | `skills/thesis-conclusion-writing/SKILL.md` | 终章《总结与展望》撰写、语体平衡与版面质检：以正文为唯一事实源杜绝已删旧实验/旧模块穿帮、统一“本文研究…”主语并按 `X.1` 关键问题→方法→解决效果→实证闭环组织 `7.1`、建设性不拆台 `7.2` 边界与跨章升维 `7.3` 展望、3 秒看懂段首主旨句、“先去黑话→再去口语”两阶段博士书面语体精调、整页控版防末页溢出及 Overleaf Pull-Before-Push 全页 `≤8 字` 僵尸行清零 |
+| 12 | `thesis-abstract-writing` | `skills/thesis-abstract-writing/SKILL.md` | 中英文摘要凝练、去 AI 化润色与排版质检：全书正文事实口径 100% 锁死、自然六段式严控中文 2 满页与英文 3 整页、工作段“正文 `X.1` 关键问题前置 + 无主语统一 `针对……` + 任务本位克制实验（禁数据集报菜名）”四拍架构、三拍收束段（任务方法体系→核心挑战→实验验证与理论参考）、低 AI 味词典与跨章防内部查重审计、局部 `\raggedbottom` 根治首页段距拉伸与英文 `Overfull \hbox` 修复及冲突保护 Overleaf Git Bridge 同步验收 |
 
 ## 推荐协作顺序
 
 ```text
-[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing ──▶ [9] thesis-method-writing ──▶ [10] thesis-experiment-writing ──▶ [11] thesis-conclusion-writing
+[1] thesis-brainstorming ──▶ [2] thesis-title ──▶ [3] thesis-outline ──▶ [4] thesis-overview-figure ──▶ [5] thesis-chapter-problem-figure ──▶ [6] thesis-chapter-method-figure ──▶ [7] thesis-related-work ──▶ [8] thesis-intro-writing ──▶ [9] thesis-method-writing ──▶ [10] thesis-experiment-writing ──▶ [11] thesis-conclusion-writing ──▶ [12] thesis-abstract-writing
 ```
 
 每完成一个阶段，都应回写到论文项目的 `plan/` 目录（或根目录核心文档）并由用户确认后再进入下一阶段。

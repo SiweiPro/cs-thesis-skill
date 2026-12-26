@@ -2,6 +2,16 @@
 
 All notable changes to `cs-thesis-skill` will be documented in this file.
 
+## [0.9.0] - 2026-12-26
+
+### Added
+- **Skill 12: `thesis-abstract-writing`** — Complete Chinese & English dissertation abstract (`摘要` & `Abstract`) drafting, low-AI-flavor register refinement, page-layout root-cause fixing, and conflict-guarded Overleaf Git Bridge co-editing workflow (`skills/thesis-abstract-writing/`):
+  - **Cross-chapter fact locking, 6-paragraph page budgeting & 4-beat work-paragraph architecture** (`references/structure-and-register.md`): locks all terms, taxonomy dimensions, and experimental scope strictly against finalized body chapters (Ch1–Ch7) to prevent stale-outline leakage; structures doctoral abstracts into a natural 6-paragraph flow calibrated to **2 full Chinese pages (`1,630–1,700` CJK chars)** and **3 clean English pages (`850–890` words)**; enforces `X.1` key-problem-first + method-anchored openings, impersonal subject-free method descriptions inside `具体来说，……` using uniform formal `针对……` connectors (eliminating colloquial transitions like `为克服/为缓解/为突破/为应对`), restrained task-centric 1-sentence experimental closings (zero dataset laundry lists, baseline counts, baseline names, or decimal overload), and a strict 3-beat global closing paragraph (`task-method system → core challenges → experimental validation & theoretical reference`).
+  - **Low-AI-flavor ZH/EN lexicon & automated cross-chapter anti-self-plagiarism audit** (`references/structure-and-register.md`): strips explanatory em-dashes (`——`/`—`/`---`), hype/LLM buzzwords (`delve`, `pivotal`, `unleash`, `landscape`, `synergistic`, `principled choice`, `substantial gains`, `全面刷新`, `呈……态势`), and provides a Python check detecting `≥15`-char CJK overlaps against Chapter 1 (`1.3`) and the Conclusion chapter.
+  - **Locally scoped `\raggedbottom` fix for `twoside` Page-1 vertical gap stretching & English `Overfull \hbox` remedies** (`references/layout-and-overleaf-git-qa.md`): documents why `twoside` `\flushbottom` plus big abstract headings triggers `Underfull \vbox (badness 10000)` and stretches Page-1 paragraph gaps by `>1.45×`, and eliminates it cleanly via locally scoped `\raggedbottom` inside `abstract` / `abstract*` without affecting `mainmatter`; addresses `\textbf{X}word` bold-initial hyphenation `Overfull \hbox` and orphan word fragments in English abstracts.
+  - **Isolated Overleaf Git Bridge sync with remote-conflict abort guard & `.textLayer` QA** (`references/layout-and-overleaf-git-qa.md`): provides a `.gitignore`-isolated `.overleaf-sync/` Pull-Before-Push script (credentials kept solely in OS keychain) that compares `before_rev..after_rev` after `git pull --rebase` and **aborts with diff** whenever Overleaf has newer remote commits on any target file—preventing accidental overwrites of live author edits—paired with an Overleaf PDF.js `.textLayer` verification snippet auditing both vertical `dy` spacing uniformity and `0` `≤8-char` zombie lines.
+- Registered Stage 12 (`thesis-abstract-writing`) and upgraded repository version to **v0.9.0** across `README.md`, `README_EN.md`, `CHANGELOG.md`, `SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `skills/using-cs-thesis/SKILL.md`, `scripts/check_skill_integrity.py`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json`.
+
 ## [0.8.0] - 2026-12-24
 
 ### Added

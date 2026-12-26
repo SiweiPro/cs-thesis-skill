@@ -18,6 +18,7 @@
 | `thesis-method-writing` | `skills/thesis-method-writing/SKILL.md` | 核心方法章（`X.1` 与 `X.2`）撰写与出版级打磨：单一命名与主因聚焦（含跨章同步）、三步开篇因果与精准配引、去冗余/评估探针口径、水平通栏图 + `wraptable` 环绕表、原图缩放保真与多章无损合并、并行 `定义 X.3`、盲审级公式维度/掩码/前缀与可移植宏自检、全节“说人话”去黑话、紧凑单行表格与防掉行公式编号、防阻塞浮动与 PDF 寡尾行清零 |
 | `thesis-experiment-writing` | `skills/thesis-experiment-writing/SKILL.md` | 核心方法章实验评估与小结（`X.3` 与 `X.4`）撰写、重绘与出版级质检：与 `X.2` 口径零穿帮、企业全面脱敏与公开数据集规范、多数据集统一横置 `sidewaystable`（修复 `colortbl+multirow` 遮字与 `ulem` 下划线崩溃）、`Songti SC + Times New Roman` 中文矢量数据图重绘与案例 PPTX 汉化裁边、在线实查升级基线文献、`\FloatBarrier` 锁图与全景拼图填平 `\flushbottom` 留白及两段式本章小结 |
 | `thesis-conclusion-writing` | `skills/thesis-conclusion-writing/SKILL.md` | 终章《总结与展望》撰写、语体平衡与版面质检：跨章实证口径锁死（剔除已删模块与实验）、统一“本文研究…”主语并按 `X.1` 关键问题→方法→解决效果→实证闭环组织 `7.1`、建设性局限边界（杜绝自我拆台）与跨章前沿展望、3 秒看懂段首主旨句、“先去黑话→再去口语”两阶段博士书面语体精调、整页控版消溢出及 Overleaf Pull-Before-Push 局部同步与 `≤8 字` 僵尸行清零 |
+| `thesis-abstract-writing` | `skills/thesis-abstract-writing/SKILL.md` | 中英文摘要撰写、去 AI 化打磨与排版质检：全书正文事实锁死、六段式严控中文 2 满页与英文 3 整页、`X.1` 关键问题前置 + 无主语统一 `针对……` 范式、任务本位克制实验验证与三拍收束段（任务方法体系→核心挑战→实验验证与理论参考）、低 AI 味防内部查重审计、局部 `\raggedbottom` 根治首页段距撕裂与冲突保护 Overleaf Git Bridge 同步验收 |
 
 ## 执行规则
 

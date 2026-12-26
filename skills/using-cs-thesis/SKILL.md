@@ -1,6 +1,6 @@
 ---
 name: using-cs-thesis
-description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, thesis-intro-writing, thesis-method-writing, thesis-experiment-writing, or thesis-conclusion-writing.
+description: Use when starting or resuming any Computer Science Master's or PhD thesis planning task — detects current thesis stage, enforces quality gates, and routes to thesis-brainstorming, thesis-title, thesis-outline, thesis-overview-figure, thesis-chapter-problem-figure, thesis-chapter-method-figure, thesis-related-work, thesis-intro-writing, thesis-method-writing, thesis-experiment-writing, thesis-conclusion-writing, or thesis-abstract-writing.
 ---
 
 # 计算机硕博毕业论文协作总入口 (`using-cs-thesis`)
@@ -54,6 +54,10 @@ Stage 10: 核心方法章实验评估与小结（X.3 与 X.4）撰写、重绘�
         ▼
 Stage 11: 终章《总结与展望》撰写、语体平衡与版面质检 (thesis-conclusion-writing)
    门禁产物：跨章实证口径锁死（零残留已删模块/实验）+ 统一“本文研究…”主语与 X.1 关键问题→方法→解决效果四拍闭环 + 建设性不拆台局限边界 + 跨章前沿展望与3秒看懂段首主旨句 + 两阶段“去黑话→去口语”博士书面语体 + 整页控版零溢出与 Overleaf 全页 <=8 字僵尸行清零
+        │
+        ▼
+Stage 12: 中英文摘要撰写、去 AI 化打磨与排版质检 (thesis-abstract-writing)
+   门禁产物：全书正文事实口径 100% 锁死 + 六段式自然行文严控中文2满页与英文3整页 + 工作段“X.1 关键问题前置 + 无主语针对 + 任务本位克制实验”四拍结构 + 三拍收束段（任务方法体系→核心挑战→实验验证）+ 低 AI 味零破折号与跨章防内部查重 + 局部 \raggedbottom 根治首页段距拉伸与 Overleaf Git Bridge 冲突保护同步验收
 ```
 
 ## 阶段识别与技能路由表
@@ -71,6 +75,7 @@ Stage 11: 终章《总结与展望》撰写、语体平衡与版面质检 (thesi
 | “帮我写第3/4/5/6章的 X.1 关键问题和 X.2 方法部分”、“把小论文改写成学位论文方法章（去除多余重编码/辅助模块或定位于评估探针）”、“关键问题图画成水平通栏+任务对比表用 wraptable 文字环绕且不写第几章”、“删掉次要工程枝节并同步第2章口径”、“把步级熵也按定义5.3格式写”、“把 X.1/X.2.2/X.2.3/X.2.5 这段黑话改成能看懂的人话”、“把整章少于4字的短尾行和页首冒号寡行全缩上去一行”、“检查公式维度/掩码/下标和数学宏兼容性”、“把方法章表格调得更紧凑美观”、“把textbf小标题全改成subsubsection” | `thesis-method-writing` | 全章统一单一方法名并聚焦核心主因（联动同步第2章）；开篇按三步因果顺叙就地配引；关键问题采用水平通栏图（去冗余括号）+ `wraptable` 环绕表（无第几章、去括号）；原图缩放汉化须保主题色、缩隐式线宽与 `sm` 箭帽且多章无损合并；逐式验算维度、显式掩码 $M_{i,j}$、前缀下标与可移植宏（`\not\preceq`）；长公式编号不掉行；编译后扫描 PDF 文本层清零 `<4 字` 孤尾行、页首冒号寡行与伪代码微折；Overleaf 含重连全程 Pull-Before-Push + 错字纠偏 |
 | “帮我写第3/4/5/6章的 X.3 性能验证和 X.4 本章小结”、“把主实验表和公开数据集泛化表合成一张横置 sidewaystable”、“把实验绘图脚本的数据重绘成中文衬线矢量 PDF 并汉化 Case Study PPTX”、“不要提公开数据集是合成的且把企业/平台名全部脱敏”、“把不同基座模型适配性调到零样本分析后面”、“填平某页中段 flushbottom 拉伸出来的空白”、“在线实查升级新增基线文献并同步 Overleaf” | `thesis-experiment-writing` | 与 `X.2` 去冗余模块及公式下标 100% 锁死；企业实名全局脱敏配隐私脚注、公开基准统一中性命名；合表采用 `sidewaystable` + `\multirow{-2}` 着色表头 + `\underline` 次优；原始数据重绘 `Songti SC + Times New Roman` 矢量图逐像素消碰撞、案例 PPTX 保原稿汉化裁边；多图小节后加 `\FloatBarrier`；拼图目视消灭 `\flushbottom` 留白并清零 `<4 字` 短尾行；Overleaf 全程 Pull-Before-Push |
 | “帮我写/重写第7章总结与展望”、“现在总结写的像流水账或开题报告”、“7.1 没联系正文关键问题且看不懂”、“不要写研究了要写本文研究”、“7.2 和 7.3 开头黑话看不懂要说人话”、“改完太口语化了要减少口语词”、“把终章控在整页并同步 Overleaf 查僵尸行” | `thesis-conclusion-writing` | 以核心方法章正文为唯一事实源（剔除旧摘要/旧大纲里的已删模块与实验）；`7.1` 统一“本文研究…”主语并按 `X.1` 关键问题→对应方法→解决该问题→实证结论四拍闭环；`7.2` 建设性界定适用边界不自我拆台、`7.3` 跨章升维展望；`7.2/7.3` 段首主旨句 3 秒看懂；执行“先去黑话→再去口语”两阶段书面语体精调；整页控版防末页稀疏溢出，Overleaf 全程 Pull-Before-Push 局部同步并清零 `≤8 字` 僵尸行 |
+| “帮我写/重写中文摘要和英文 Abstract”、“摘要实验写得太细太像数据集报菜名了”、“摘要方法段不要重复写主语且统一用针对”、“摘要第一页段落间距太大怎么解决”、“把摘要严控在中文两满页英文三整页且去 AI 味防查重”、“通过 Overleaf Git 安全推送并验收段距和僵尸行” | `thesis-abstract-writing` | 以定稿正文第 1～N 章为唯一事实源杜绝旧命名/已删模块穿帮；自然六段式严控中文 2 满页与英文 3 整页；工作段严格按“X.1 关键问题前置 + 提出方法 + 无主语 `具体来说，针对……` + 一句任务本位实验验证”四拍写作，收束段遵循“任务方法体系→核心挑战→实验验证与理论参考”；0 破折号/0 AI 套话/0 内部 `≥15` 字机械复制；首页段距拉伸用局部 `\raggedbottom` 根治，英文清零 `Overfull \hbox`，经冲突保护 Overleaf Git Bridge 推送并实测 `.textLayer` 零僵尸行 |
 
 ## 指令优先级
 
